@@ -1,0 +1,552 @@
+---
+import { categories, findings, levels, riskPorts, services } from '../data/ports.js';
+import { t } from '../i18n.js';
+
+interface Props {
+	lang: 'id' | 'en';
+}
+const { lang } = Astro.props;
+const n = lang === 'en' ? 1 : 0;
+const L = (a: string, b: string) => (lang === 'en' ? b : a);
+const tr = (pair: string[]) => pair[n];
+
+// Monthly Enterprise price comes from i18n so it never drifts from the pricing cards
+const c = t[lang];
+const monthly = (c.plans as any[]).find(([id]) => id === 'enterprise')[2][c.periods.length - 2];
+
+// Board reads like a sweep: ascending port order (parseInt handles the range row)
+const nums = (s: string) => s.match(/\d+/g) ?? ([] as string[]);
+const ports = [...(riskPorts as any[])]
+	.sort((a, b) => parseInt(a[0]) - parseInt(b[0]))
+	.map(([port, name, level, , note, protocol]) => {
+		// What Netra can additionally verify on this port, joined from the same data set
+		const first = nums(port)[0]!;
+		// TCP and UDP can share a number (80, 5060) while being unrelated services
+		const udp = protocol === 'udp';
+		const checks = [...(findings as any[]).filter((f) => f[2].endsWith('/UDP') === udp && nums(f[2]).includes(first)).map((f) => tr(f[0])), ...(services as any[]).filter((s) => (s[4] === 'udp') === udp && nums(s[2]).includes(first)).map((s) => `${s[0]}: ${tr(s[3]).toLowerCase()}`)];
+		return { port, name, level, note: tr(note), checks, protocol: protocol ?? 'tcp' };
+	});
+const start = ports.find((p) => p.port === '5555')!;
+const udpCount = ports.filter((p) => p.protocol === 'udp').length;
+const levelName = (k: string) => tr(levels[k as keyof typeof levels]);
+const groups = Object.entries(categories)
+	.map(([key, label]) => [tr(label as string[]), (services as any[]).filter((s) => s[1] === key)] as const)
+	.filter(([, list]) => list.length);
+---
+
+<section
+	id='port-scan'
+	class='reveal'>
+	<h2>{L('Tahu pintu mana yang terbuka di jaringanmu', 'Know which doors are open on your network')}</h2>
+	<p class='lead'>{L(`Netra memindai semua port TCP 1–65535, plus ${udpCount} layanan UDP (SNMP, IPMI, dan lainnya), di perangkat hasil Scan LAN. Ini port dan layanan yang patut kamu perhatikan. Ketuk satu untuk lihat alasannya.`, `Netra sweeps every TCP port from 1 to 65535, plus ${udpCount} UDP services (SNMP, IPMI, and more), on devices found by the LAN scan. These are the ports and services worth watching. Tap one to see why.`)}</p>
+
+	<div class='board'>
+		<div class='head'>
+			<div
+				class='legend'
+				role='group'
+				aria-label={L('Saring menurut level', 'Filter by level')}>
+				{Object.keys(levels).map((k) => (
+					<button
+						class={k}
+						data-level={k}
+						aria-pressed='false'>
+						<i />
+						{levelName(k)}
+						<b>{ports.filter((p) => p.level === k).length}</b>
+					</button>
+				))}
+			</div>
+			<button class='replay'>{L('Pindai ulang', 'Scan again')}</button>
+			<div class='track'>
+				<i />
+			</div>
+		</div>
+
+		<div class='body'>
+			<div class='map'>
+				{ports.map((p) => (
+					<button
+						class={`tile ${p.level}`}
+						aria-pressed={p === start ? 'true' : 'false'}
+						data-port={p.port}
+						data-name={p.name}
+						data-lv={p.level}
+						data-lvname={levelName(p.level)}
+						data-note={p.note}
+						data-checks={JSON.stringify(p.checks)}
+						data-proto={p.protocol}>
+						<b class={p.port.length > 5 ? 'range' : ''}>{p.port}</b>
+						<span>
+							{p.name}
+							{p.protocol === 'udp' ? ' · UDP' : ''}
+						</span>
+					</button>
+				))}
+			</div>
+
+			<aside
+				class={`detail ${start.level}`}
+				aria-live='polite'>
+				<strong class='d-port'>{start.port}</strong>
+				<h3 class='d-name'>
+					{start.name}
+					{start.protocol === 'udp' ?
+						<span class='d-proto'>UDP</span>
+					:	null}
+				</h3>
+				<span class='d-level'>{levelName(start.level)}</span>
+				<p class='d-note'>{start.note}</p>
+				<div class='d-more'>
+					<h4>{L('Netra juga memeriksa', 'Netra also checks')}</h4>
+					<ul class='d-checks'>
+						{start.checks.map((x) => (
+							<li>{x}</li>
+						))}
+					</ul>
+				</div>
+			</aside>
+		</div>
+	</div>
+	<small class='fine'>{L('Warna menunjukkan risiko dari nomor port, bukan bukti celah. Gunakan di jaringan milikmu atau yang sudah diizinkan.', 'Colour reflects the risk of the port number, not a proven flaw. Use on networks you own or are authorized to test.')}</small>
+
+	<h3 class='sub'>{L('Bukan cuma terbuka, tapi juga sudah terlindungi atau belum', 'Not just open, but whether it is protected')}</h3>
+	<p class='lead'>{L('Temuan ini diambil dari balasan perangkatnya langsung. Tidak ada brute force — hanya membaca pengaturan yang diumumkan, mengecek akses anonim dan community SNMP bawaan "public", tanpa mengubah apa pun di perangkat.', 'These come from the device’s own reply. No brute force — only reads advertised settings and checks for anonymous access and the default SNMP "public" community, without changing anything on the device.')}</p>
+	<ul class='findings'>
+		{(findings as any[]).map(([name, level, port, proof]) => (
+			<li class={level}>
+				<b>{tr(name)}</b>
+				<span>{tr(proof)}</span>
+				<em>port {port}</em>
+			</li>
+		))}
+	</ul>
+
+	<h3 class='sub'>{L(`${services.length} layanan dan perangkat dikenali`, `${services.length} services and devices identified`)}</h3>
+	<dl class='catalog'>
+		{groups.map(([label, list]) => (
+			<div>
+				<dt>{label}</dt>
+				<dd>
+					{list.map(([name, , , info]) => (
+						<span title={tr(info)}>{name}</span>
+					))}
+				</dd>
+			</div>
+		))}
+	</dl>
+
+	<div class='offer'>
+		<p>
+			<b>{L('Port scan ada di paket Enterprise', 'Port scan is part of Enterprise')}</b>
+			{monthly} / {c.periods[c.periods.length - 2].toLowerCase()}
+		</p>
+		<a href='#harga'>{L('Lihat paket', 'See plans')}</a>
+	</div>
+</section>
+
+<script>
+	const root = document.getElementById('port-scan')!;
+	const board = root.querySelector<HTMLElement>('.board')!;
+	const tiles = Array.from(root.querySelectorAll<HTMLButtonElement>('.tile'));
+	const legend = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-level]'));
+	const detail = root.querySelector<HTMLElement>('.detail')!;
+	const bar = root.querySelector<HTMLElement>('.track i')!;
+	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	let timers: number[] = [];
+
+	const put = (q: string, v: string) => (detail.querySelector(q)!.textContent = v);
+
+	function show(tile: HTMLButtonElement) {
+		const d = tile.dataset;
+		tiles.forEach((o) => o.setAttribute('aria-pressed', String(o === tile)));
+		detail.className = `detail ${d.lv}`;
+		put('.d-port', d.port!);
+		detail.querySelector('.d-name')!.innerHTML = d.proto === 'udp' ? `${d.name} <span class="d-proto">UDP</span>` : d.name!;
+		put('.d-level', d.lvname!);
+		put('.d-note', d.note!);
+		const checks: string[] = JSON.parse(d.checks!);
+		detail.querySelector<HTMLElement>('.d-more')!.hidden = !checks.length;
+		detail.querySelector('.d-checks')!.replaceChildren(...checks.map((x) => Object.assign(document.createElement('li'), { textContent: x })));
+	}
+
+	// The one orchestrated moment: tiles light up in port order as the progress bar advances
+	function scan() {
+		timers.forEach(clearTimeout);
+		board.classList.add('scanning');
+		tiles.forEach((el) => el.classList.remove('lit'));
+		bar.style.width = '0';
+		timers = tiles.map((el, i) =>
+			window.setTimeout(
+				() => {
+					el.classList.add('lit');
+					bar.style.width = `${((i + 1) / tiles.length) * 100}%`;
+					if (i === tiles.length - 1) board.classList.remove('scanning');
+				},
+				250 + i * 85,
+			),
+		);
+	}
+
+	tiles.forEach((el) => (el.onclick = () => show(el)));
+	legend.forEach(
+		(b) =>
+			(b.onclick = () => {
+				const on = b.getAttribute('aria-pressed') !== 'true';
+				legend.forEach((o) => o.setAttribute('aria-pressed', String(o === b && on)));
+				tiles.forEach((el) => el.classList.toggle('dim', on && el.dataset.lv !== b.dataset.level));
+				const first = tiles.find((el) => !el.classList.contains('dim'));
+				if (on && first) show(first);
+			}),
+	);
+	show(tiles.find((el) => el.getAttribute('aria-pressed') === 'true')!);
+
+	const replay = root.querySelector<HTMLButtonElement>('.replay')!;
+	replay.hidden = still;
+	replay.onclick = scan;
+	if (!still) {
+		board.classList.add('scanning');
+		const io = new IntersectionObserver(
+			([e]) => {
+				if (!e.isIntersecting) return;
+				io.disconnect();
+				scan();
+			},
+			{ threshold: 0.35 },
+		);
+		io.observe(root.querySelector('.map')!);
+	} else bar.style.width = '100%';
+</script>
+
+<style>
+	/* --c carries the risk colour; tuned for the navy board */
+	.critical {
+		--c: #ff6b72;
+	}
+	.high {
+		--c: #ffb02e;
+	}
+	.info {
+		--c: #3fc8f4;
+	}
+	.lead {
+		max-width: 38em;
+		color: var(--muted);
+	}
+	button {
+		font: inherit;
+		color: inherit;
+		cursor: pointer;
+	}
+	[hidden] {
+		display: none !important;
+	}
+
+	/* Board keeps one navy surface in both themes, matching the Enterprise pricing card */
+	.board {
+		margin-top: 24px;
+		border-radius: 24px;
+		color: #f2f2ff;
+		background: #15104a;
+	}
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+		padding: 18px 20px 0;
+	}
+	.legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+	.legend button,
+	.replay {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 6px 12px;
+		border: 1px solid transparent;
+		border-radius: 8px;
+		font-size: 14px;
+		background: none;
+	}
+	.legend button[aria-pressed='true'] {
+		border-color: var(--c);
+		background: color-mix(in srgb, var(--c) 16%, transparent);
+	}
+	.legend i {
+		width: 10px;
+		height: 10px;
+		border-radius: 3px;
+		background: var(--c);
+	}
+	.legend b {
+		color: var(--c);
+	}
+	.replay {
+		border-color: #ffffff38;
+		font-weight: 600;
+	}
+	.track {
+		flex-basis: 100%;
+		height: 3px;
+		border-radius: 3px;
+		background: #ffffff1c;
+	}
+	.track i {
+		display: block;
+		width: 0;
+		height: 100%;
+		border-radius: 3px;
+		background: #00b7f0;
+		box-shadow: 0 0 12px #00b7f0;
+		transition: width 0.1s linear;
+	}
+	.body {
+		display: grid;
+		grid-template-columns: 1fr 300px;
+		gap: 20px;
+		padding: 20px;
+	}
+	.map {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+		grid-auto-rows: 76px;
+		gap: 8px;
+		align-content: start;
+	}
+	.tile {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: flex-start;
+		min-width: 0;
+		padding: 0 12px;
+		text-align: left;
+		border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+		border-radius: 10px;
+		background: color-mix(in srgb, var(--c) 13%, transparent);
+		transition:
+			opacity 0.25s,
+			background 0.25s,
+			border-color 0.25s;
+	}
+	.tile b {
+		font-size: 22px;
+		line-height: 1.2;
+		font-variant-numeric: tabular-nums;
+		color: var(--c);
+	}
+	.tile b.range {
+		font-size: 13px;
+	}
+	.d-proto {
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--c);
+		border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+		border-radius: 6px;
+		padding: 1px 6px;
+		margin-left: 8px;
+		vertical-align: middle;
+	}
+	.tile span {
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 12px;
+		opacity: 0.85;
+	}
+	.tile:hover {
+		border-color: var(--c);
+	}
+	.tile[aria-pressed='true'] {
+		color: #15104a;
+		background: var(--c);
+		border-color: var(--c);
+	}
+	.tile[aria-pressed='true'] b {
+		color: #15104a;
+	}
+	.tile.dim {
+		opacity: 0.22;
+	}
+	.scanning .tile:not(.lit) {
+		opacity: 0.18;
+	}
+	.detail {
+		align-self: start;
+		padding: 22px;
+		border-radius: 16px;
+		border-top: 4px solid var(--c);
+		background: #ffffff0d;
+	}
+	.d-port {
+		display: block;
+		font-size: 44px;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		color: var(--c);
+		overflow-wrap: anywhere;
+	}
+	.d-name {
+		margin: 4px 0;
+		font-size: 20px;
+	}
+	.d-level {
+		font-size: 13px;
+		font-weight: 700;
+		color: var(--c);
+	}
+	.d-note {
+		margin-top: 14px;
+		font-size: 15px;
+	}
+	.d-more {
+		margin-top: 16px;
+		padding-top: 14px;
+		border-top: 1px solid #ffffff24;
+		font-size: 14px;
+	}
+	.d-more h4 {
+		margin-bottom: 6px;
+		font-size: 13px;
+		font-weight: 600;
+		opacity: 0.7;
+	}
+	.d-more ul {
+		padding-left: 18px;
+	}
+	.fine {
+		display: block;
+		margin-top: 10px;
+		color: var(--muted);
+	}
+
+	/* Below the board everything stays quiet: plain lists on hairlines */
+	.sub {
+		margin: 56px 0 6px;
+		font-size: 1.35rem;
+		line-height: 1.3;
+	}
+	.findings {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+		column-gap: 32px;
+		margin-top: 16px;
+		padding: 0;
+		list-style: none;
+	}
+	.findings li {
+		display: flex;
+		flex-direction: column;
+		padding: 14px 0 14px 16px;
+		border-bottom: 1px solid var(--line);
+		box-shadow: inset 4px 0 var(--c);
+		line-height: 1.45;
+	}
+	.findings span {
+		font-size: 14px;
+		color: var(--muted);
+	}
+	.findings em {
+		font-size: 12px;
+		font-style: normal;
+		color: var(--muted);
+	}
+	.catalog {
+		margin-top: 16px;
+		border-top: 1px solid var(--line);
+	}
+	.catalog div {
+		display: grid;
+		grid-template-columns: 170px 1fr;
+		gap: 16px;
+		padding: 12px 0;
+		border-bottom: 1px solid var(--line);
+	}
+	.catalog dt {
+		font-weight: 700;
+		font-size: 15px;
+	}
+	.catalog dd {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	.catalog span {
+		padding: 2px 10px;
+		border-radius: 6px;
+		font-size: 14px;
+		background: var(--soft);
+	}
+	.offer {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 16px;
+		margin-top: 32px;
+	}
+	.offer b {
+		display: block;
+	}
+	.offer a {
+		padding: 12px 26px;
+		border-radius: 99px;
+		font-weight: 600;
+		color: #fff;
+		background: #3f35c9;
+	}
+
+	@media (max-width: 800px) {
+		.body {
+			grid-template-columns: 1fr;
+			padding: 14px;
+		}
+		/* detail sits above the map and follows the scroll, so a tap is always visible */
+		.detail {
+			order: -1;
+			position: sticky;
+			top: 72px;
+			z-index: 2;
+			padding: 14px 16px;
+			background: #241d66;
+			box-shadow: 0 12px 24px -8px #000c;
+		}
+		.d-port {
+			display: inline;
+			font-size: 26px;
+			margin-right: 8px;
+		}
+		.d-name {
+			display: inline;
+			font-size: 17px;
+		}
+		.d-level {
+			display: block;
+		}
+		.d-note {
+			margin-top: 6px;
+			font-size: 14px;
+		}
+		.d-more {
+			display: none;
+		}
+		.map {
+			grid-template-columns: repeat(3, 1fr);
+			grid-auto-rows: 64px;
+		}
+		.tile b {
+			font-size: 18px;
+		}
+		.catalog div {
+			grid-template-columns: 1fr;
+			gap: 6px;
+		}
+	}
+</style>

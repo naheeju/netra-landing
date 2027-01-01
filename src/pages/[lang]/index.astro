@@ -1,0 +1,282 @@
+---
+import Devices from '../../components/Devices.astro';
+import Faq from '../../components/Faq.astro';
+import Features from '../../components/Features.astro';
+import Network from '../../components/Network.astro';
+import PortScan from '../../components/PortScan.astro';
+import { DOWNLOAD, t } from '../../i18n.js';
+import Base from '../../layouts/Base.astro';
+import '../../styles/pricing.css';
+export const getStaticPaths = () => ['id', 'en'].map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as 'id' | 'en';
+// bentuk data dari i18n.js, biar TypeScript gak nebak-nebak
+type Plan = [id: 'pro' | 'enterprise', name: string, prices: string[], desc: string];
+const c = t[lang];
+const def = c.periods.length - 2;
+const L = (a: string, b: string) => (lang === 'en' ? b : a);
+const slogan = L('Lihat dan atur siapa saja di Wi-Fi rumahmu', 'See and control who’s on your home Wi-Fi');
+const perks = ['Scan LAN', L('Perisai ARP', 'ARP shield'), L('Kunci jaringan', 'Network lock'), L('Batasi bandwidth & jadwal', 'Bandwidth limit & schedules'), L('Pengawasan internet', 'Internet monitor')];
+// khusus Enterprise: dicoret di Pro
+const extras = [L('Pemeriksaan port + deteksi akses terbuka', 'Port checks + open-access detection'), L('Akses jarak jauh ke perangkat', 'Remote device access')];
+// persen hemat tahunan dibanding 12x bulanan, dihitung dari harga di i18n.js
+const num = (v: string) => Number(v.replace(/\D/g, ''));
+const save = (prices: string[]) => Math.floor((1 - num(prices.at(-1)!) / (num(prices.at(-2)!) * 12)) * 100);
+---
+
+<Base
+	lang={lang}
+	title={`Netra: ${slogan}`}>
+	<div class='hero'>
+		<Network />
+		<section class='top'>
+			<div>
+				<h1>
+					<b>Netra</b>
+					{slogan}
+				</h1>
+				<p>{c.sub}</p>
+				<div class='row'>
+					<a
+						class='btn main'
+						href={DOWNLOAD}>
+						{c.cta}
+					</a>
+					<a
+						class='btn'
+						href='#fitur'>
+						{c.see}
+					</a>
+				</div>
+				<small>{c.root}</small>
+			</div>
+			<img
+				src='/netra.webp'
+				alt='Logo Netra'
+				width='380'
+				height='294'
+			/>
+		</section>
+	</div>
+	<Features lang={lang} />
+	<PortScan lang={lang} />
+	<section class='reveal'>
+		<h2>{c.cTitle}</h2>
+		<p class='wide'>{c.compat}</p>
+		<Devices lang={lang} />
+	</section>
+	<section
+		id='harga'
+		class='reveal'>
+		<h2>{c.pTitle}</h2>
+		<p>{c.pNote}</p>
+		<div
+			class='periods'
+			role='group'>
+			{c.periods.map((p, i) => (
+				<button
+					data-p={i}
+					aria-pressed={i === def ? 'true' : 'false'}>
+					{p}
+				</button>
+			))}
+		</div>
+		<div class='plans'>
+			{(c.plans as Plan[]).map(([id, name, prices, desc]) => (
+				<div class={`plan ${id}`}>
+					<h3>{name}</h3>
+					<p class='desc'>{desc}</p>
+					{prices.map((v, i) => (
+						<div
+							class='tag'
+							data-v={i}
+							hidden={i !== def}>
+							<p class='price'>
+								{v} <small>/ {c.periods[i].toLowerCase()}</small>
+							</p>
+							{i === prices.length - 1 && (
+								<em>
+									{L('Hemat', 'Save')} {save(prices)}%
+								</em>
+							)}
+						</div>
+					))}
+					<p class='buy'>{c.buy}</p>
+					<ul>
+						{perks.map((f) => (
+							<li>{f}</li>
+						))}
+						{extras.map((f) => (
+							<li class={id === 'pro' ? 'no' : 'plus'}>{f}</li>
+						))}
+					</ul>
+					{id === 'enterprise' && (
+						<a
+							class='more'
+							href='#port-scan'>
+							{L('Lihat daftar port yang dicek', 'See which ports are checked')} ↑
+						</a>
+					)}
+				</div>
+			))}
+		</div>
+	</section>
+	<div class='reveal'>
+		<Faq lang={lang} />
+	</div>
+</Base>
+<script>
+	document.querySelectorAll<HTMLElement>('.plan').forEach((el) => {
+		el.onpointermove = (e) => {
+			const r = el.getBoundingClientRect();
+			el.style.setProperty('--x', `${e.clientX - r.left}px`);
+			el.style.setProperty('--y', `${e.clientY - r.top}px`);
+		};
+	});
+	document.querySelectorAll<HTMLElement>('[data-p]').forEach(
+		(b) =>
+			(b.onclick = () => {
+				document.querySelectorAll('[data-p]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+				document.querySelectorAll<HTMLElement>('[data-v]').forEach((p) => (p.hidden = p.dataset.v !== b.dataset.p));
+			}),
+	);
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const io = new IntersectionObserver(
+			(es) =>
+				es.forEach((e) => {
+					if (e.isIntersecting) {
+						e.target.classList.remove('off');
+						io.unobserve(e.target);
+					}
+				}),
+			{ threshold: 0.08 },
+		);
+		document.querySelectorAll('.reveal').forEach((s) => {
+			if (s.getBoundingClientRect().top > innerHeight) {
+				s.classList.add('off');
+				io.observe(s);
+			}
+		});
+	}
+</script>
+<style>
+	.hero {
+		position: relative;
+		overflow: hidden;
+	}
+	.top {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		gap: 32px;
+		align-items: center;
+		min-height: 80vh;
+	}
+	h1 {
+		font-size: clamp(2rem, 4.6vw, 3.6rem);
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+	}
+	h1 b {
+		display: block;
+		color: var(--blue);
+	}
+	img {
+		max-width: 100%;
+		height: auto;
+		justify-self: center;
+	}
+	.top p {
+		margin: 20px 0;
+		max-width: 34em;
+	}
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin: 16px 0;
+	}
+	.btn {
+		display: inline-block;
+		border: 0;
+		cursor: pointer;
+		font: 600 16px system-ui;
+		padding: 12px 26px;
+		border-radius: 99px;
+		background: var(--soft);
+		color: var(--ink);
+	}
+	.main,
+	.btn[aria-pressed='true'] {
+		background: #3f35c9;
+		color: #fff;
+	}
+	section {
+		scroll-margin-top: 16px;
+	}
+	section + section {
+		padding-top: 56px;
+		padding-bottom: 40px;
+	}
+	h2 {
+		font-size: clamp(1.6rem, 3vw, 2.2rem);
+		margin-bottom: 20px;
+	}
+	.grid,
+	.plans {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 16px;
+		margin-bottom: 12px;
+	}
+	.plans {
+		max-width: 720px;
+	}
+	.card {
+		background: var(--soft);
+		border-radius: 14px;
+		padding: 24px;
+	}
+	.card h3 {
+		margin-bottom: 8px;
+	}
+	.price {
+		font-size: 2rem;
+		font-weight: 800;
+	}
+	.price small {
+		font-size: 1rem;
+		font-weight: 400;
+	}
+	.card .btn {
+		margin-top: 16px;
+	}
+	.more {
+		display: inline-block;
+		margin-top: 14px;
+		font-size: 14px;
+		font-weight: 600;
+		text-decoration: underline;
+	}
+	.wide {
+		max-width: 40em;
+	}
+	.reveal {
+		transition:
+			opacity 0.6s,
+			transform 0.6s;
+	}
+	.reveal.off {
+		opacity: 0;
+		transform: translateY(28px);
+	}
+	@media (max-width: 700px) {
+		.top {
+			grid-template-columns: 1fr;
+			min-height: 0;
+		}
+		img {
+			order: -1;
+			width: 220px;
+		}
+	}
+</style>

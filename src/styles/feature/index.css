@@ -1,0 +1,11 @@
+/* Urutan ini penting: aturan di bawah menimpa yang di atas */
+@import './phone.css';
+@import './screens.css';
+@import './scanner.css';
+@import './shield.css';
+@import './schedule.css';
+@import './mitm.css';
+@import './terminal.css';
+@import './settings.css';
+@import './responsive.css';
+@import './cards.css';

@@ -1,0 +1,732 @@
+/* Pengaturan & Tema */
+#fitur h3.fx-stitle {
+    margin: 56px 0 4px;
+    font-size: 32px;
+}
+
+#fitur .fx-profile {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 28px;
+    background: var(--box);
+}
+
+#fitur .fx-who {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#fitur .fx-who>i {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--tint);
+    color: var(--ontint);
+    font: 500 28px system-ui;
+}
+
+#fitur .fx-who span {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+}
+
+#fitur .fx-who b {
+    font-size: 19px;
+    font-weight: 400;
+}
+
+#fitur svg.fx-gem {
+    width: 56px;
+    stroke: none;
+}
+
+#fitur .fx-profile>em {
+    justify-self: start;
+    border-radius: 99px;
+    padding: 6px 10px;
+    color: var(--ontint);
+    font-weight: 500;
+    font-size: 11px;
+}
+
+#fitur .fx-profile hr {
+    width: 100%;
+    height: 5px;
+    margin: 0;
+    border: 0;
+    border-radius: 9px;
+    background: var(--pri);
+}
+
+#fitur .fx-left {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+#fitur .fx-left p {
+    display: grid;
+    margin: 0;
+    padding: 8px 0;
+    border-radius: 14px;
+    background: var(--high);
+    text-align: center;
+    font-size: 11px;
+}
+
+#fitur .fx-left p:first-child {
+    background: var(--tint);
+    color: var(--ontint);
+}
+
+#fitur .fx-left b {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+#fitur .fx-set {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px;
+    border-radius: 4px;
+    background: var(--box);
+}
+
+#fitur .fx-set>i {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--tint);
+    color: var(--ontint);
+}
+
+#fitur .fx-set.danger>i {
+    background: #8c1d18;
+    color: #f9dedc;
+}
+
+#fitur .fx-set>span {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+}
+
+#fitur .fx-set b {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+#fitur .fx-set>u {
+    color: var(--pri);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+#fitur .fx-set>u.fx-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+#fitur .fx-view .fx-palmenu {
+    position: sticky;
+    bottom: 76px;
+    z-index: 6;
+    align-self: flex-end;
+    display: grid;
+    width: 190px;
+    height: 351px;
+    margin-top: -363px;
+    padding: 6px 0;
+    border-radius: 6px;
+    background: var(--box);
+    box-shadow: 0 6px 20px #0008;
+}
+
+#fitur .fx-palmenu button {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 16px;
+}
+
+#fitur .fx-palmenu [aria-checked='true']::after {
+    content: '✓';
+}
+
+#fitur .fx-palmenu i {
+    display: none;
+}
+
+#fitur .fx-scale {
+    padding: 16px 16px 14px;
+    border-radius: 28px;
+    background: var(--box);
+}
+
+#fitur .fx-scale p {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 0 0 10px;
+}
+
+#fitur .fx-scale b {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+#fitur .fx-scale output {
+    color: var(--pri);
+    font-size: 12px;
+}
+
+/* Slider Material 3: track kepotong di sekitar handle batang */
+#fitur .fx-slider {
+    --x: calc(2px + (100% - 4px) * var(--p));
+    position: relative;
+    height: 44px;
+}
+
+#fitur .fx-slider span,
+#fitur .fx-slider span::before {
+    position: absolute;
+    inset: 14px 0;
+    border-radius: 8px;
+}
+
+#fitur .fx-slider span::before {
+    content: '';
+    inset: 0;
+    background: var(--pri);
+    clip-path: inset(0 calc(100% - var(--x) + 8px) 0 0 round 8px 2px 2px 8px);
+}
+
+#fitur .fx-slider span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--pri) 25%, var(--high));
+    clip-path: inset(0 0 0 calc(var(--x) + 8px) round 2px 8px 8px 2px);
+}
+
+#fitur .fx-slider i {
+    position: absolute;
+    top: 20px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--pri);
+}
+
+#fitur .fx-slider i:nth-of-type(1) {
+    left: 6px;
+}
+
+#fitur .fx-slider i:nth-of-type(2) {
+    left: calc(8px + (100% - 16px) / 6 - 2px);
+}
+
+#fitur .fx-slider i:nth-of-type(3) {
+    left: calc(8px + (100% - 16px) / 3 - 2px);
+}
+
+#fitur .fx-slider i:nth-of-type(4) {
+    left: calc(50% - 2px);
+}
+
+#fitur .fx-slider i:nth-of-type(5) {
+    left: calc(8px + (100% - 16px) * 2 / 3 - 2px);
+}
+
+#fitur .fx-slider i:nth-of-type(6) {
+    left: calc(8px + (100% - 16px) * 5 / 6 - 2px);
+}
+
+#fitur .fx-slider i:nth-of-type(7) {
+    right: 6px;
+}
+
+#fitur .fx-slider::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(var(--x) - 2px);
+    width: 4px;
+    height: 44px;
+    border-radius: 4px;
+    background: var(--pri);
+}
+
+#fitur .fx-slider input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#fitur .fx-slider:has(input:focus-visible) {
+    outline: 2px solid var(--pri);
+    outline-offset: 4px;
+}
+
+/* titik di sisi aktif warnanya gelap */
+#fitur .fx-slider i {
+    z-index: 0;
+    mix-blend-mode: difference;
+}
+
+#fitur .fx-view> :not(.fx-mbar) {
+    zoom: var(--scale, 1);
+}
+
+/* Sheet pilihan */
+#fitur .fx-opts {
+    display: grid;
+    gap: 2px;
+}
+
+#fitur .fx-opts button {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 24px;
+}
+
+#fitur .fx-opts span {
+    flex: 1;
+    display: grid;
+}
+
+#fitur .fx-opts b {
+    font-weight: 400;
+    font-size: 16px;
+}
+
+#fitur .fx-opts i {
+    display: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--pri);
+    color: var(--bg2);
+    font-style: normal;
+}
+
+#fitur .fx-opts [aria-checked='true'] {
+    background: var(--tint);
+    color: var(--ontint);
+}
+
+#fitur .fx-opts [aria-checked='true'] i {
+    display: grid;
+}
+
+/* Pemilih warna */
+#fitur .fx-swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 44px);
+    gap: 12px;
+    margin: 16px 0;
+}
+
+#fitur .fx-swatches button {
+    height: 44px;
+    border-radius: 50%;
+}
+
+#fitur .fx-swatches [aria-pressed='true'] {
+    border: 3px solid var(--fg);
+}
+
+/* Warna utama & AMOLED */
+#fitur .fx-phone.fx-seeded.fx-seeded {
+    --pri: var(--seed);
+    --tint: color-mix(in srgb, var(--seed) 22%, #fff);
+    --ontint: color-mix(in srgb, var(--seed) 65%, #000);
+}
+
+:root.dark #fitur .fx-phone.fx-seeded.fx-seeded:not(.fx-force-light),
+#fitur .fx-phone.fx-seeded.fx-seeded.fx-force-dark {
+    --pri: color-mix(in srgb, var(--seed) 40%, #fff);
+    --tint: color-mix(in srgb, var(--seed) 70%, #000);
+    --ontint: color-mix(in srgb, var(--seed) 20%, #fff);
+}
+
+:root.dark #fitur .fx-phone.fx-no-amoled:not(.fx-force-light),
+#fitur .fx-phone.fx-no-amoled.fx-force-dark {
+    --bg2: #111318;
+}
+
+/* Animasi halaman & bottom bar */
+@media (prefers-reduced-motion: no-preference) {
+    #fitur .fx-view[data-anim='0'] {
+        animation: fx-fade 0.25s;
+    }
+
+    #fitur .fx-view[data-anim='1'] {
+        animation: fx-axis 0.3s;
+    }
+
+    #fitur .fx-view[data-anim='2'] {
+        animation: fx-ios 0.35s ease-out;
+    }
+
+    #fitur .fx-nav [data-anim='Spin'] .ni {
+        animation: fx-turn 0.5s;
+    }
+
+    #fitur .fx-nav [data-anim='Stretch'] {
+        animation: fx-stretch 0.4s;
+    }
+
+    #fitur .fx-nav [data-anim='Bump'] {
+        animation: fx-pop 0.35s;
+    }
+
+    #fitur .fx-nav [data-anim='Jelly'] {
+        animation: fx-jelly 0.5s;
+    }
+
+    #fitur .fx-nav [data-anim='Wave'] .ni {
+        animation: fx-wag 0.5s;
+    }
+
+    #fitur .fx-nav [data-anim='Bounce'] {
+        animation: fx-hop 0.5s;
+    }
+}
+
+@keyframes fx-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes fx-axis {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+}
+
+@keyframes fx-ios {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes fx-turn {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes fx-stretch {
+    from {
+        flex-grow: 1;
+    }
+}
+
+@keyframes fx-pop {
+    50% {
+        scale: 1.15;
+    }
+}
+
+@keyframes fx-jelly {
+    30% {
+        scale: 1.2 0.8;
+    }
+
+    60% {
+        scale: 0.9 1.1;
+    }
+}
+
+@keyframes fx-wag {
+    25% {
+        rotate: -20deg;
+    }
+
+    75% {
+        rotate: 20deg;
+    }
+}
+
+@keyframes fx-hop {
+    40% {
+        translate: 0 -12px;
+    }
+
+    70% {
+        translate: 0 2px;
+    }
+}
+
+#fitur .fx-set .fx-sw[aria-checked="true"]::after {
+    background: var(--tint);
+}
+
+/* Alur premium */
+#fitur .fx-view>.fx-periods,
+#fitur .fx-view>.fx-plan,
+#fitur .fx-view>.fx-cmp,
+#fitur .fx-view>.fx-cmphead,
+#fitur .fx-view>.fx-buybar {
+    flex: none;
+}
+
+#fitur .fx-periods {
+    display: flex;
+    padding: 5px;
+    border-radius: 18px;
+    background: var(--box);
+}
+
+#fitur .fx-periods button {
+    flex: 1;
+    padding: 10px 0;
+    border-radius: 14px;
+    text-align: center;
+}
+
+#fitur .fx-periods [aria-pressed='true'] {
+    background: var(--bg2);
+    font-weight: 600;
+}
+
+#fitur button.fx-plan {
+    display: block;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid var(--high);
+    border-radius: 24px;
+}
+
+#fitur .fx-plan span {
+    display: block;
+}
+
+#fitur .fx-plan .fx-planhead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: var(--box);
+    font-size: 18px;
+    color: var(--pri);
+}
+
+#fitur .fx-planhead b {
+    flex: 1;
+    color: var(--fg);
+    font-weight: 500;
+}
+
+#fitur .fx-planhead i {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--sub);
+    border-radius: 50%;
+    font-style: normal;
+    font-size: 14px;
+}
+
+#fitur button.fx-plan[aria-pressed='true'] {
+    border-color: var(--fg);
+}
+
+#fitur .fx-plan[aria-pressed='true'] .fx-planhead {
+    background: var(--fg);
+}
+
+#fitur .fx-plan[aria-pressed='true'] :is(.fx-planhead, .fx-planhead b) {
+    color: var(--bg2);
+}
+
+#fitur .fx-plan[aria-pressed='true'] .fx-planhead i {
+    border-color: var(--bg2);
+    background: var(--bg2);
+    color: var(--fg);
+}
+
+#fitur .fx-plan[aria-pressed='true'] .fx-planhead i::after {
+    content: '✓';
+}
+
+#fitur .fx-plan .fx-planbody {
+    padding: 16px 18px;
+}
+
+#fitur .fx-plan .fx-price {
+    margin-bottom: 8px;
+    color: var(--sub);
+}
+
+#fitur .fx-price b {
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--fg);
+}
+
+#fitur .fx-plan .fx-feat {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+#fitur .fx-feat i {
+    font-style: normal;
+    color: var(--pri);
+}
+
+#fitur .fx-feat.off,
+#fitur .fx-feat.off i {
+    color: var(--sub);
+}
+
+#fitur .fx-cmphead {
+    margin: 12px 4px 0;
+    font-size: 18px;
+}
+
+#fitur .fx-cmp {
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--box);
+    font-size: 13px;
+}
+
+#fitur .fx-cmp :is(th, td) {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--high);
+    text-align: center;
+}
+
+#fitur .fx-cmp :is(th, td):first-child {
+    padding-left: 16px;
+    text-align: left;
+}
+
+#fitur .fx-cmp :is(th, td):last-child {
+    background: color-mix(in srgb, var(--tint) 60%, transparent);
+    color: var(--pri);
+}
+
+#fitur .fx-view:has(.fx-buybar) {
+    padding-bottom: 0;
+}
+
+#fitur .fx-buybar {
+    position: sticky;
+    bottom: 0;
+    z-index: 7;
+    margin: 0 -14px;
+    padding: 12px 14px;
+    background: var(--bg2);
+    text-align: center;
+}
+
+#fitur .fx-buybar button,
+#fitur .fx-done button,
+#fitur .fx-upsell .fx-go {
+    width: 100%;
+    padding: 14px;
+    border-radius: 99px;
+    background: var(--pri);
+    color: var(--bg2);
+    font-weight: 600;
+    text-align: center;
+}
+
+#fitur .fx-buybar small {
+    display: block;
+    margin-top: 8px;
+    color: var(--sub);
+    font-size: 11px;
+}
+
+#fitur .fx-upsell {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    text-align: center;
+}
+
+#fitur .fx-upsell img {
+    width: 100%;
+    height: auto;
+}
+
+#fitur .fx-dlg .fx-upsell h4 {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--fg);
+    font-size: 24px;
+}
+
+#fitur .fx-upsell p {
+    margin: 0;
+    color: var(--sub);
+}
+
+#fitur .fx-upsell button {
+    text-align: center;
+}
+
+#fitur .fx-upsell button:not(.fx-go) {
+    padding: 8px 20px;
+    color: var(--pri);
+}
+
+#fitur .fx-done {
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    margin: auto 0;
+    text-align: center;
+}
+
+#fitur .fx-done .fx-cat {
+    width: 100%;
+    aspect-ratio: 1;
+    margin: -10% 0;
+}
+
+#fitur .fx-done h3 {
+    margin: 24px 0 0;
+    font-size: 24px;
+    color: var(--pri);
+}
+
+#fitur .fx-done p {
+    margin: 0;
+    color: var(--sub);
+}
+
+#fitur .fx-cat svg {
+    fill: none;
+    stroke: none;
+    stroke-width: 1;
+}

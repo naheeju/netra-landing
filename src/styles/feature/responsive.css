@@ -1,0 +1,65 @@
+/* 89 kartu: yang di luar layar gak usah dirender */
+#fitur .fx-list > .fx-dev {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 180px;
+}
+#fitur .fx-found .fx-count,
+#fitur .fx-found .fx-ms {
+	display: inline;
+	font: inherit;
+	color: inherit;
+	margin: 0;
+}
+#fitur .fx-found .fx-last {
+	display: block;
+}
+
+/* Responsive: harus paling bawah biar gak ketimpa aturan desktop di atas */
+/* Desktop: HP diskala utuh (--z diisi script), jadi rasionya gak pernah berubah */
+#fitur .fx-phone {
+	width: 376px;
+	height: 780px;
+	zoom: var(--z, 1);
+	top: calc(72px / var(--z, 1)); /* di bawah header sticky */
+	justify-self: center;
+}
+@media (max-width: 900px) {
+	#fitur .fx-show {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	#fitur .fx-phone {
+		position: relative;
+		top: 0;
+		zoom: 1;
+		width: min(376px, 100%);
+		height: auto;
+		aspect-ratio: 376 / 780;
+		scroll-margin-top: 72px;
+	}
+}
+@media (max-width: 420px) {
+	#fitur .fx-phone {
+		border-width: 5px;
+		border-radius: 32px;
+	}
+	#fitur .fx-cards {
+		gap: 8px;
+	}
+	#fitur .fx-netcols {
+		overflow-wrap: anywhere;
+	}
+}
+/* judul topbar boleh menyusut, ikon jangan kedorong keluar */
+#fitur .fx-top b {
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+}
+#fitur .fx-top button {
+	flex-shrink: 0;
+}
+@media (max-width: 420px) {
+	#fitur .fx-top {
+		gap: 18px;
+	}
+}
