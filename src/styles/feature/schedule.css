@@ -1,0 +1,312 @@
+/* Jadwal Bandwidth & Jadwal Baru, samain sama screenshot app */
+#fitur .fx-shead {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+    padding-top: 14px;
+}
+
+#fitur .fx-shead h3,
+#fitur .fx-ahead h3 {
+    font-size: 30px;
+}
+
+#fitur .fx-ahead h3 {
+    font-size: 22px;
+}
+
+#fitur :is(.fx-shead, .fx-ahead) button {
+    display: grid;
+    padding: 4px 0;
+}
+
+#fitur .fx-ahead {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 0;
+    background: var(--bg2);
+}
+
+#fitur .fx-master,
+#fitur .fx-srow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    background: var(--box);
+}
+
+#fitur .fx-master {
+    border-radius: 28px;
+}
+
+#fitur :is(.fx-master, .fx-srow)>span {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+}
+
+#fitur .fx-master b {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+#fitur :is(.fx-master, .fx-srow, .fx-sempty)>i {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--tint);
+    color: var(--ontint);
+}
+
+#fitur .fx-master .fx-sw[aria-checked='true']::after {
+    content: '✓';
+    display: grid;
+    place-items: center;
+    background: var(--tint);
+    color: var(--ontint);
+    font-size: 12px;
+}
+
+#fitur .fx-sempty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 300px;
+    padding: 24px;
+    border-radius: 28px;
+    background: var(--box);
+    text-align: center;
+}
+
+#fitur .fx-sempty>i {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+}
+
+#fitur .fx-sempty b {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+#fitur .fx-slist>* {
+    border-radius: 4px;
+}
+
+#fitur .fx-srow p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+#fitur .fx-srow p b {
+    font-size: 17px;
+    font-weight: 400;
+}
+
+#fitur .fx-srow p em {
+    padding: 2px 8px;
+    border-radius: 99px;
+    color: var(--ontint);
+    font-weight: 500;
+    font-size: 10px;
+}
+
+#fitur .fx-srow code {
+    color: var(--pri);
+    font: 12px/1.6 Roboto, system-ui, sans-serif;
+}
+
+#fitur .fx-srow button {
+    display: grid;
+    color: var(--sub);
+}
+
+#fitur .fx-fab.fx-add {
+    margin-top: auto;
+}
+
+#fitur .fx-view.fx-adding {
+    padding-bottom: 20px;
+}
+
+#fitur .fx-nav[hidden] {
+    display: none;
+}
+
+#fitur .fx-label {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+#fitur .fx-adding hr {
+    margin: 8px 0;
+    border: 0;
+    border-top: 1px solid var(--var);
+}
+
+#fitur .fx-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+#fitur .fx-chips button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--var);
+    border-radius: 8px;
+}
+
+#fitur .fx-chips .ic {
+    width: 18px;
+    height: 18px;
+    color: var(--pri);
+}
+
+#fitur .fx-chips button[aria-pressed='true'] {
+    border-color: var(--pri);
+    background: var(--tint);
+    color: var(--ontint);
+}
+
+#fitur .fx-timehead {
+    align-items: center;
+}
+
+#fitur .fx-timehead span {
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: var(--high);
+    font-size: 12px;
+}
+
+#fitur .fx-times {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#fitur .fx-time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--box);
+}
+
+#fitur .fx-time span {
+    display: grid;
+}
+
+#fitur .fx-time b {
+    font-size: 26px;
+    font-weight: 400;
+}
+
+#fitur .fx-time .ic {
+    color: var(--sub);
+}
+
+#fitur .fx-limit.fx-slimit {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#fitur .fx-save {
+    padding: 14px;
+    border-radius: 99px;
+    background: var(--pri);
+    color: var(--bg2);
+    text-align: center;
+    font-weight: 500;
+}
+
+#fitur .fx-save:disabled {
+    background: color-mix(in srgb, var(--fg) 10%, var(--bg2));
+    color: color-mix(in srgb, var(--fg) 38%, var(--bg2));
+    cursor: not-allowed;
+}
+
+/* Dialog jam */
+#fitur .fx-clock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+#fitur .fx-clock button {
+    width: 92px;
+    padding: 6px 0;
+    border-radius: 10px;
+    background: var(--high);
+    text-align: center;
+    font-size: 46px;
+}
+
+#fitur .fx-clock button[aria-pressed='true'] {
+    background: var(--tint);
+    color: var(--ontint);
+}
+
+#fitur .fx-clock b {
+    font-size: 40px;
+}
+
+#fitur .fx-dial {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--high);
+}
+
+#fitur .fx-dial svg {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    stroke-width: 0.8;
+}
+
+#fitur .fx-dial circle {
+    fill: var(--pri);
+    stroke: none;
+}
+
+#fitur .fx-dial button {
+    position: absolute;
+    translate: -50% -50%;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 13px;
+}
+
+#fitur .fx-dial button[aria-pressed='true'] {
+    color: var(--bg2);
+}

@@ -1,0 +1,112 @@
+---
+const { lang } = Astro.props;
+const L = (a: string, b: string) => (lang === 'en' ? b : a);
+const cards = [
+	['home', 'Home', L('Status root dan grafik kecepatan jaringan.', 'Root status and live network speed.')],
+	['scan', 'Scan LAN', L('Semua perangkat di jaringan, di bawah 1 detik.*', 'Every device on your network in under 1 second.*')],
+	['limit', L('Batasi bandwidth', 'Bandwidth limit'), L('Lima tingkat, dari 0% sampai 100%.', 'Five steps, from 0% to 100%.')],
+	['port', L('Cek Port', 'Port Check'), L('Lihat port terbuka di perangkat jaringanmu sendiri. Khusus Enterprise.', 'See which ports are open on your own network devices. Enterprise only.')],
+	['shield', L('Perisai ARP', 'ARP shield'), L('Deteksi dan blokir ARP spoofing.', 'Detect and block ARP spoofing.')],
+	['lock', L('Kunci jaringan', 'Network lock'), L('Perangkat baru tak dikenal ditahan.', 'Unknown new devices are kept out.')],
+	['sched', L('Jadwal', 'Schedules'), L('Batas kecepatan otomatis tiap hari.', 'Automatic daily speed limits.')],
+	['mitm', L('Pengawasan internet', 'Internet monitor'), L('Blokir, catat, atau alihkan domain. Pemilik perangkat harus tahu.', 'Block, log, or redirect domains. Tell the device owner.')],
+	['adb', L('Akses Jarak Jauh', 'Remote Access'), L('Kelola perangkat dari jarak jauh lewat jaringan lokal. Khusus Enterprise.', 'Manage a device remotely over your local network. Enterprise only.')],
+];
+import '../styles/feature/index.css';
+
+// ikon garis tiap kartu
+const icons: Record<string, string> = {
+	home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+	scan: 'M12 3a9 9 0 109 9M12 7a5 5 0 105 5M12 12l7-7',
+	limit: 'M4 18a9 9 0 1116 0M12 14l4-5',
+	port: 'M5 4h14v12h-4v4H9v-4H5zM9 8v3M12 8v3M15 8v3',
+	shield: 'M12 3l8 3v5c0 5-3.5 8.500-8 10-4.500-1.500-8-5-8-10V6zM8.500 12l2.500 2.500 4.500-5',
+	lock: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 017 0v3',
+	sched: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l3 2',
+	mitm: 'M2 12s3.500-6 10-6 10 6 10 6-3.500 6-10 6-10-6-10-6M12 9.500a2.500 2.500 0 100 5 2.500 2.500 0 000-5',
+	adb: 'M4 6l6 6-6 6M12 19h8',
+};
+---
+
+<section
+	id='fitur'
+	class='reveal'
+	data-lang={lang}>
+	<h2>{L('Semua urusan jaringan, satu app', 'Your whole network, one app')}</h2>
+	<p class='fx-lead'>{L('Pilih kartu, lalu coba langsung di HP-nya. Semua data cuma simulasi.', 'Pick a card, then try it on the phone. All data is simulated.')}</p>
+	<div class='fx-show'>
+		<div class='fx-cards'>
+			{cards.map(([id, name, text]) => (
+				<button
+					class='fx-card'
+					data-card={id}
+					aria-pressed={id === 'home' ? 'true' : 'false'}>
+					<svg
+						class='fx-ic'
+						viewBox='0 0 24 24'
+						aria-hidden='true'>
+						<path d={icons[id]} />
+					</svg>
+					<i
+						class='fx-viz'
+						aria-hidden='true'>
+						<b />
+						<b />
+						<b />
+						<b />
+						<b />
+					</i>
+					<strong>{name}</strong>
+					<span>{text}</span>
+				</button>
+			))}
+		</div>
+		<div class='fx-phone'>
+			<div class='fx-status'>
+				<span>00:00</span>
+				<i></i>
+				<span>
+					<small>
+						0,10
+						<br />
+						KB/d
+					</small>
+					<svg
+						viewBox='0 0 24 24'
+						aria-hidden='true'>
+						<path d='M12 21l-3.500-4.500a5.500 5.500 0 017 0zM6 13l-2.500-3a13 13 0 0117 0L18 13a9.500 9.500 0 00-12 0z' />
+					</svg>
+					<svg
+						viewBox='0 0 24 24'
+						aria-hidden='true'>
+						<path d='M2 15h4v6H2zM10 10h4v11h-4zM18 4h4v17h-4z' />
+					</svg>
+					<b
+						class='st-batt'
+						role='img'
+						aria-label='100%'>
+						100
+					</b>
+				</span>
+			</div>
+			<div
+				class='fx-view'
+				aria-live='polite'></div>
+			<nav class='fx-nav'>
+				{[
+					['home', L('Beranda', 'Home')],
+					['scan', L('Cari', 'Search')],
+					['shield', L('Perisai', 'Shield')],
+					['setting', L('Setelan', 'Settings')],
+				].map(([id, t]) => (
+					<button data-go={id}>{t}</button>
+				))}
+			</nav>
+		</div>
+	</div>
+	<small>{L('*Kecepatan scan tergantung perangkat dan ukuran jaringan.', '*Scan speed depends on your device and network size.')}</small>
+</section>
+
+<script>
+	import '../scripts/feature/main.js';
+</script>

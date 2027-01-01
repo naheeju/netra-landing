@@ -1,0 +1,229 @@
+---
+import { EMAIL, INSTAGRAM, t, TELEGRAM } from '../i18n.js';
+const { lang } = Astro.props as { lang: 'id' | 'en' };
+const c = t[lang];
+const L = (a: string, b: string) => (lang === 'en' ? b : a);
+const topics = [L('Semua', 'All'), L('Soal Netra', 'About Netra'), L('Izin & data', 'Consent & data'), L('Pembayaran', 'Payments')];
+// topik tiap pertanyaan, urutannya ngikutin c.faq di i18n.js
+const topicOf = [1, 1, 2, 2, 1, 2, 3, 3, 3];
+---
+
+<section id='faq'>
+	<div class='head'>
+		<h2>{c.qTitle}</h2>
+		<p>{L('Pilih topiknya, lalu ketuk pertanyaan. Netra yang jawab.', 'Pick a topic, then tap a question. Netra answers.')}</p>
+		<div
+			class='chips'
+			role='group'
+			aria-label={L('Topik FAQ', 'FAQ topics')}>
+			{topics.map((name, i) => (
+				<button
+					type='button'
+					data-topic={i}
+					aria-pressed={i === 0 ? 'true' : 'false'}>
+					{name}
+				</button>
+			))}
+		</div>
+		<p class='ask'>
+			{L('Belum kejawab?', 'Still stuck?')}
+			<a href={`mailto:${EMAIL}`}>{L('Kirim email ke kami', 'Email us')}</a>,<a href={TELEGRAM}>{L('diskusi di Telegram', 'chat on Telegram')}</a>,{L('atau', 'or')}
+			<a href={INSTAGRAM}>{L('tanya lewat Instagram', 'ask on Instagram')}</a>
+		</p>
+	</div>
+	<div>
+		{c.faq.map(([q, a], i) => (
+			<details
+				name='faq'
+				data-t={topicOf[i]}
+				open={i === 0}>
+				<summary>
+					<span>{q}</span>
+					<i aria-hidden='true' />
+				</summary>
+				<div class='answer'>
+					<img
+						src='/netra.webp'
+						alt=''
+						width='36'
+						height='28'
+					/>
+					<p>{a}</p>
+				</div>
+			</details>
+		))}
+	</div>
+</section>
+
+<script>
+	const chips = document.querySelectorAll<HTMLButtonElement>('[data-topic]');
+	const items = document.querySelectorAll<HTMLDetailsElement>('[data-t]');
+	chips.forEach((chip) => {
+		chip.onclick = () => {
+			const topic = chip.dataset.topic;
+			chips.forEach((o) => o.setAttribute('aria-pressed', String(o === chip)));
+			items.forEach((d) => {
+				d.hidden = topic !== '0' && d.dataset.t !== topic;
+				d.open = false;
+			});
+			// buka pertanyaan pertama di topik itu
+			const first = [...items].find((d) => !d.hidden);
+			if (first) first.open = true;
+		};
+	});
+</script>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: 1fr 1.6fr;
+		gap: 40px;
+		align-items: start;
+		padding-top: 56px;
+		padding-bottom: 56px;
+		scroll-margin-top: 64px;
+		interpolate-size: allow-keywords;
+	}
+	.head {
+		position: sticky;
+		top: 88px;
+	}
+	h2 {
+		font-size: clamp(1.6rem, 3vw, 2.2rem);
+		line-height: 1.2;
+		margin-bottom: 8px;
+	}
+	.head p {
+		color: var(--muted);
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 20px 0;
+	}
+	button {
+		border: 1px solid var(--line);
+		border-radius: 99px;
+		padding: 7px 16px;
+		background: transparent;
+		color: var(--ink);
+		font: 600 14px system-ui;
+		cursor: pointer;
+		transition: background 0.2s;
+	}
+	button[aria-pressed='true'] {
+		background: #3f35c9;
+		border-color: #3f35c9;
+		color: #fff;
+	}
+	.ask a {
+		color: var(--blue);
+		font-weight: 600;
+		text-decoration: underline;
+	}
+	details {
+		border: 1px solid var(--line);
+		border-radius: 16px;
+		margin-bottom: 10px;
+		transition:
+			background 0.25s,
+			border-color 0.25s;
+	}
+	details:hover {
+		border-color: var(--blue);
+	}
+	details[open] {
+		background: var(--soft);
+		border-color: var(--blue);
+	}
+	summary {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 16px;
+		padding: 16px 18px;
+		list-style: none;
+		cursor: pointer;
+		font-weight: 600;
+		border-radius: 16px;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary:focus-visible {
+		outline: 3px solid var(--cyan);
+		outline-offset: 2px;
+	}
+	/* tombol plus yang muter jadi silang */
+	i {
+		flex: none;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background:
+			linear-gradient(currentColor 0 0) center / 12px 2px no-repeat,
+			linear-gradient(currentColor 0 0) center / 2px 12px no-repeat,
+			var(--soft);
+		color: var(--blue);
+		transition: transform 0.3s;
+	}
+	details[open] i {
+		transform: rotate(135deg);
+		background-color: var(--bg);
+	}
+	/* buka-tutup halus; browser lama tetap jalan tanpa animasi */
+	details::details-content {
+		height: 0;
+		overflow: hidden;
+		transition:
+			height 0.3s,
+			content-visibility 0.3s allow-discrete;
+	}
+	details[open]::details-content {
+		height: auto;
+	}
+	.answer {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		padding: 0 18px 18px;
+	}
+	img {
+		flex: none;
+		margin-top: 8px;
+	}
+	.answer p {
+		background: var(--bg);
+		border: 1px solid var(--line);
+		border-radius: 4px 16px 16px 16px;
+		padding: 10px 14px;
+	}
+	details[open] .answer p {
+		animation: reply 0.35s 0.1s both;
+	}
+	@keyframes reply {
+		from {
+			opacity: 0;
+			transform: translateX(-10px);
+		}
+	}
+	@media (max-width: 700px) {
+		section {
+			grid-template-columns: 1fr;
+			gap: 20px;
+		}
+		.head {
+			position: static;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		details::details-content {
+			transition: none;
+		}
+		details[open] .answer p {
+			animation: none;
+		}
+	}
+</style>

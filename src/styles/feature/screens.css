@@ -1,0 +1,212 @@
+/* Samakan dengan screenshot app */
+:root.dark #fitur .fx-phone:not(.fx-force-light),
+#fitur .fx-phone.fx-force-dark {
+	--bg2: #000;
+	--fg: #e1e2e5;
+	--sub: #c1c7ce;
+	--box: #1d2024;
+	--tint: #004b70;
+	--ontint: #cbe6ff;
+	--pri: #96ccf8;
+	--var: #42474d;
+	--high: #26292e;
+}
+#fitur .fx-view {
+	padding-inline: 14px;
+}
+#fitur header .fx-info {
+	order: -1;
+	margin: 0 0 12px auto;
+	padding: 0;
+	color: var(--fg);
+}
+#fitur header .fx-info .ic {
+	display: block;
+	margin: 0;
+}
+#fitur .fx-hero .globe {
+	width: 78%;
+	left: auto;
+	right: -30%;
+	top: -48px;
+	opacity: 1;
+	stroke-opacity: 0.2;
+}
+#fitur .fx-hero .globe .dots {
+	stroke-width: 2.4;
+	stroke-linecap: round;
+	stroke-dasharray: 0 13;
+	stroke-opacity: 0.55;
+}
+#fitur .fx-hero em {
+	background: #abd0ea;
+	color: #004b70;
+	font-weight: 500;
+	padding: 5px 10px;
+}
+#fitur .fx-root {
+	min-height: 84px;
+	padding: 14px 18px;
+}
+#fitur .fx-root i {
+	width: 52px;
+	height: 52px;
+}
+#fitur .fx-root b {
+	font-size: 17px;
+}
+#fitur .fx-root em {
+	text-transform: uppercase;
+	font-weight: 500;
+	padding: 5px 9px;
+}
+#fitur .fx-speedhead {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+#fitur .fx-speedhead i {
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: var(--tint);
+	color: var(--ontint);
+}
+#fitur .fx-speedhead span {
+	display: grid;
+}
+#fitur .fx-speedhead b {
+	font-size: 17px;
+	font-weight: 500;
+}
+#fitur .fx-max {
+	justify-self: end;
+}
+#fitur .fx-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+}
+#fitur .fx-scrim {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	background: #0009;
+}
+#fitur .fx-sheet {
+	position: absolute;
+	inset: 116px 0 0;
+	overflow-y: auto;
+	padding: 0 14px 24px;
+	border-radius: 28px 28px 0 0;
+	background: var(--box);
+}
+#fitur .fx-handle {
+	display: block;
+	width: 30px;
+	height: 4px;
+	margin: 20px auto 26px;
+	border-radius: 99px;
+	background: var(--sub);
+}
+#fitur .fx-sheet h4 {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 8px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--var);
+	color: var(--pri);
+	font-size: 16px;
+	font-weight: 500;
+}
+#fitur .fx-sheet p {
+	margin: 16px 0;
+	font-size: 13px;
+	color: var(--sub);
+}
+#fitur .fx-guide {
+	padding: 14px;
+	border-radius: 4px;
+	background: color-mix(in srgb, var(--var) 55%, var(--box));
+}
+#fitur .fx-guide > div {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+#fitur .fx-guide > div i {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--tint);
+}
+#fitur .fx-guide img {
+	width: 20px;
+	height: 20px;
+}
+#fitur .fx-guide b {
+	font-size: 17px;
+	font-weight: 500;
+}
+#fitur .fx-guide ol {
+	display: grid;
+	gap: 8px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+#fitur .fx-guide li {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font-size: 13px;
+	counter-increment: step;
+}
+#fitur .fx-guide li::before {
+	content: counter(step);
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--var);
+	color: var(--pri);
+	font-size: 11px;
+}
+#fitur .fx-tip {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin-top: 12px;
+	padding: 14px;
+	border-radius: 12px;
+	background: #354a58;
+	color: #d5e5f5;
+	font-size: 12px;
+}
+#fitur .fx-tip .ic {
+	width: 16px;
+	height: 16px;
+}
+#fitur .fx-view,
+#fitur .fx-sheet {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+#fitur .fx-view::-webkit-scrollbar,
+#fitur .fx-sheet::-webkit-scrollbar {
+	display: none;
+}
+@media (max-width: 900px) {
+	#fitur .fx-phone {
+		position: relative;
+		top: 0;
+	}
+}

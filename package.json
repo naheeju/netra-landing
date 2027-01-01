@@ -1,0 +1,20 @@
+{
+  "name": "netra-landing",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/security-headers.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5",
+    "lottie-web": "^5.13.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

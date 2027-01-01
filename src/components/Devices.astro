@@ -1,0 +1,178 @@
+---
+const { lang } = Astro.props;
+const L = (a: string, b: string) => (lang === 'en' ? b : a);
+const phones = [
+	{ name: 'Infinix Note 11 Pro', img: '/devices/infinix.webp', os: 'Android 11', root: 'Magisk', hue: '#00b7f0', chip: 'Helio G96', wifi: 'Wi-Fi 5' },
+	{ name: 'Poco F7', img: '/devices/poco.webp', os: 'Android 16', root: 'KernelSU', hue: '#f5a524', chip: 'Snapdragon 8s Gen 4', wifi: 'Wi-Fi 7' },
+];
+---
+
+<div class='duo'>
+	{phones.map((p) => (
+		<figure style={`--hue:${p.hue}`}>
+			<div class='stage'>
+				<i></i>
+				<i></i>
+				<i></i>
+				<img
+					src={p.img}
+					alt={p.name}
+					width='240'
+					height='240'
+					loading='lazy'
+				/>
+			</div>
+			<figcaption>
+				<strong>{p.name}</strong>
+				<em>
+					{L('Teruji', 'Tested')}: {p.os}, {p.root}
+				</em>
+				<small>
+					{p.chip} · {p.wifi}
+				</small>
+			</figcaption>
+		</figure>
+	))}
+</div>
+
+<style>
+	.duo {
+		width: 100%;
+		max-width: 640px;
+		margin-top: 24px;
+	}
+	.duo {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 16px;
+	}
+	figure {
+		margin: 0;
+		overflow: hidden;
+		border-radius: 22px;
+		text-align: center;
+		color: #fff;
+		background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--hue) 45%, #14122b), #0d0c1c 72%);
+		transition:
+			transform 0.3s,
+			box-shadow 0.3s;
+	}
+	figure:hover {
+		transform: translateY(-6px);
+		box-shadow: 0 18px 40px color-mix(in srgb, var(--hue) 35%, transparent);
+	}
+	.stage {
+		position: relative;
+		display: grid;
+		place-items: center;
+		aspect-ratio: 1.3;
+	}
+	/* radar rings behind the phone, echoing the LAN scan feature */
+	.stage i {
+		position: absolute;
+		width: 80%;
+		aspect-ratio: 1;
+		border: 1px solid var(--hue);
+		border-radius: 50%;
+		opacity: 0;
+		animation: ring 3.6s ease-out infinite;
+	}
+	.stage i:nth-child(2) {
+		animation-delay: 1.2s;
+	}
+	.stage i:nth-child(3) {
+		animation-delay: 2.4s;
+	}
+	.stage img {
+		position: relative;
+		width: min(190px, 70%);
+		height: auto;
+		filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.5));
+		animation: float 4s ease-in-out infinite alternate;
+	}
+	figure:nth-child(2) img {
+		animation-delay: -2s;
+	}
+	figcaption {
+		padding: 0 12px 18px;
+	}
+	strong {
+		display: block;
+		font-size: 17px;
+	}
+	em {
+		display: inline-block;
+		margin-top: 8px;
+		padding: 3px 12px;
+		border-radius: 99px;
+		font-style: normal;
+		font-weight: 600;
+		font-size: 12px;
+		color: #6ff0a8;
+		background: rgba(34, 168, 97, 0.2);
+	}
+	em::before {
+		content: '';
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		margin-right: 6px;
+		border-radius: 50%;
+		background: currentColor;
+		animation: pulse 1.6s ease-out infinite;
+	}
+	small {
+		display: block;
+		margin-top: 8px;
+		font-size: 12px;
+		opacity: 0.7;
+	}
+	@keyframes float {
+		from {
+			transform: translateY(5px);
+		}
+		to {
+			transform: translateY(-7px);
+		}
+	}
+	@keyframes ring {
+		from {
+			transform: scale(0.45);
+			opacity: 0.8;
+		}
+		to {
+			transform: scale(1.35);
+			opacity: 0;
+		}
+	}
+	@keyframes pulse {
+		from {
+			box-shadow: 0 0 0 0 rgba(111, 240, 168, 0.6);
+		}
+		to {
+			box-shadow: 0 0 0 8px rgba(111, 240, 168, 0);
+		}
+	}
+	@media (max-width: 600px) {
+		.duo {
+			gap: 8px;
+		}
+		strong {
+			font-size: 14px;
+		}
+		em {
+			border-radius: 10px;
+			font-size: 11px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.stage i,
+		.stage img,
+		em::before {
+			animation: none;
+		}
+		figure {
+			transition: none;
+		}
+	}
+</style>

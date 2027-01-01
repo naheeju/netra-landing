@@ -1,0 +1,751 @@
+#fitur h2 {
+	font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+#fitur .fx-lead {
+	color: var(--muted);
+	margin: 8px 0 24px;
+}
+
+#fitur button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	border: 0;
+	background: none;
+	text-align: left;
+}
+
+#fitur .fx-show {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 40px;
+	align-items: start;
+	margin-bottom: 12px;
+}
+
+#fitur .fx-cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+#fitur .fx-card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 18px;
+	background: var(--soft);
+	border: 2px solid transparent;
+	border-radius: 18px;
+}
+
+#fitur .fx-card span {
+	font-size: 14px;
+	line-height: 1.45;
+	color: var(--muted);
+}
+
+#fitur .fx-card[aria-pressed='true'] {
+	border-color: var(--blue);
+}
+
+#fitur .fx-phone {
+	--bg2: #fafafa;
+	--box: #eef0f6;
+	--fg: #1a1c1e;
+	--sub: #5b6c82;
+	--pri: #0f5fab;
+	--tint: #d3e3fd;
+	position: sticky;
+	top: 16px;
+	height: 660px;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 8px solid #201d33;
+	border-radius: 44px;
+	background: var(--bg2);
+	color: var(--fg);
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+:root.dark #fitur .fx-phone:not(.fx-force-light),
+#fitur .fx-phone.fx-force-dark {
+	--bg2: #111316;
+	--box: #1f2227;
+	--fg: #e3e2e6;
+	--sub: #bfc9dc;
+	--pri: #a9c7ff;
+	--tint: #00315d;
+}
+
+#fitur .fx-view {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 18px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+#fitur .fx-view>* {
+	flex-shrink: 0;
+}
+
+#fitur header {
+	display: flex;
+	gap: 8px;
+	padding: 0;
+	position: static;
+	border: 0;
+	background: none;
+	height: auto;
+}
+
+#fitur h3 {
+	font-size: 22px;
+}
+
+#fitur .fx-group {
+	display: grid;
+	gap: 3px;
+	border-radius: 20px;
+	overflow: hidden;
+}
+
+#fitur .fx-row {
+	display: flex;
+	width: 100%;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 14px;
+	background: var(--box);
+}
+
+#fitur .fx-view>.fx-row,
+#fitur .fx-box {
+	border-radius: 16px;
+}
+
+#fitur .fx-row span {
+	display: grid;
+	min-width: 0;
+}
+
+#fitur .fx-phone small {
+	color: var(--sub);
+	font-size: 12px;
+}
+
+#fitur .fx-box {
+	display: grid;
+	gap: 8px;
+	padding: 14px;
+	background: var(--box);
+}
+
+#fitur .fx-cols {
+	display: flex;
+	justify-content: space-between;
+}
+
+#fitur .fx-hero {
+	display: grid;
+	gap: 4px;
+	padding: 22px;
+	border-radius: 32px;
+	background: var(--tint);
+	font-size: 22px;
+}
+
+#fitur .fx-hero span {
+	font-size: 13px;
+}
+
+#fitur svg {
+	width: 100%;
+	fill: none;
+	stroke: var(--pri);
+	stroke-width: 2.5;
+}
+
+#fitur em {
+	font: 600 12px system-ui;
+	padding: 3px 9px;
+	border-radius: 8px;
+	background: var(--tint);
+	white-space: nowrap;
+}
+
+#fitur em.warn {
+	background: #ffc107;
+	color: #000;
+}
+
+#fitur em.bad {
+	background: #ba1a1a;
+	color: #fff;
+}
+
+#fitur .fx-ctl {
+	display: grid;
+	gap: 10px;
+	padding: 0 14px 14px;
+	background: var(--box);
+}
+
+#fitur .fx-seg {
+	display: flex;
+	border: 1px solid var(--sub);
+	border-radius: 99px;
+	overflow: hidden;
+}
+
+#fitur .fx-seg button {
+	flex: 1;
+	text-align: center;
+	padding: 7px 0;
+	font-size: 13px;
+}
+
+#fitur .fx-seg button[aria-pressed='true'] {
+	background: var(--tint);
+	font-weight: 700;
+}
+
+#fitur .fx-link {
+	color: var(--pri);
+	font-weight: 600;
+}
+
+#fitur .fx-main {
+	align-self: flex-end;
+	padding: 12px 20px;
+	border-radius: 16px;
+	background: var(--pri);
+	color: var(--bg2);
+	font-weight: 600;
+}
+
+#fitur .fx-empty {
+	padding: 30px 10px;
+	text-align: center;
+	color: var(--sub);
+}
+
+#fitur .fx-sw {
+	flex: none;
+	width: 44px;
+	height: 26px;
+	border-radius: 99px;
+	background: #8a909c;
+	position: relative;
+}
+
+#fitur .fx-sw::after {
+	content: '';
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 0.2s;
+}
+
+#fitur .fx-sw[aria-checked='true'] {
+	background: var(--pri);
+}
+
+#fitur .fx-sw[aria-checked='true']::after {
+	transform: translateX(18px);
+}
+
+#fitur pre {
+	min-height: 440px;
+	padding: 14px;
+	border-radius: 16px;
+	background: #0d1117;
+	color: #80d3d2;
+	font:
+		13px/1.8 ui-monospace,
+		monospace;
+	white-space: pre-wrap;
+}
+
+#fitur .fx-nav {
+	display: flex;
+	background: var(--box);
+	padding: 8px;
+}
+
+#fitur .fx-nav button {
+	flex: 1;
+	text-align: center;
+	padding: 8px 0;
+	border-radius: 99px;
+	font-size: 12px;
+}
+
+#fitur .fx-nav button[aria-current='true'] {
+	background: var(--tint);
+	font-weight: 700;
+}
+
+@media (max-width: 900px) {
+	#fitur .fx-show {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+
+	#fitur .fx-card span {
+		display: none;
+	}
+
+	#fitur .fx-card {
+		padding: 12px;
+	}
+
+	#fitur .fx-phone {
+		position: static;
+		width: 100%;
+		max-width: 340px;
+		justify-self: center;
+	}
+}
+
+/* Material 3 tokens generated from the app's default seed color */
+#fitur .fx-phone {
+	--bg2: #f9f9ff;
+	--fg: #191c20;
+	--sub: #43474e;
+	--pri: #3c6090;
+	--tint: #d4e3ff;
+	--ontint: #224876;
+	--box: #ededf4;
+	--var: #e0e2ec;
+	--err: #ffdad6;
+	--onerr: #93000a;
+	font-family: Roboto, system-ui, sans-serif;
+}
+
+:root.dark #fitur .fx-phone:not(.fx-force-light),
+#fitur .fx-phone.fx-force-dark {
+	--bg2: #111318;
+	--fg: #e1e2e9;
+	--sub: #c3c6cf;
+	--pri: #a5c8ff;
+	--tint: #224876;
+	--ontint: #d4e3ff;
+	--box: #1d2024;
+	--var: #43474e;
+	--err: #93000a;
+	--onerr: #ffdad6;
+}
+
+#fitur header {
+	justify-content: space-between;
+	align-items: center;
+}
+
+#fitur h3 {
+	font-size: 28px;
+	font-weight: 400;
+	margin-right: auto;
+}
+
+#fitur .ic {
+	width: 24px;
+	height: 24px;
+	flex: none;
+	fill: currentColor;
+	stroke: none;
+}
+
+#fitur .chart .up {
+	opacity: 0.45;
+}
+
+#fitur .fx-hero {
+	justify-items: start;
+	color: var(--ontint);
+	padding: 24px;
+}
+
+#fitur .fx-hero em {
+	background: var(--ontint);
+	color: var(--tint);
+	margin-bottom: 56px;
+}
+
+#fitur .fx-hero b {
+	font-size: 36px;
+	font-weight: 800;
+}
+
+#fitur code {
+	font:
+		12px ui-monospace,
+		monospace;
+	color: var(--sub);
+}
+
+#fitur .fx-hero code {
+	font-size: 15px;
+	color: inherit;
+}
+
+#fitur .fx-row i {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--tint);
+	color: var(--ontint);
+}
+
+#fitur .fx-root i {
+	width: 52px;
+	height: 52px;
+	background: var(--var);
+}
+
+#fitur .fx-root i.on {
+	background: var(--tint);
+}
+
+#fitur .fx-root img {
+	width: 28px;
+	height: 28px;
+}
+
+#fitur .fx-row>span {
+	flex: 1;
+}
+
+#fitur em.off {
+	background: var(--var);
+	color: var(--sub);
+}
+
+#fitur .fx-feat {
+	border-radius: 16px;
+}
+
+#fitur .fx-note {
+	display: flex;
+	gap: 12px;
+	padding: 16px;
+	border-radius: 16px;
+	background: var(--tint);
+	color: var(--ontint);
+}
+
+#fitur .fx-note b {
+	display: block;
+	margin-bottom: 4px;
+}
+
+#fitur .fx-nav .ni {
+	display: block;
+	width: 56px;
+	height: 30px;
+	margin: 0 auto 2px;
+	padding-top: 3px;
+	border-radius: 99px;
+	font-style: normal;
+}
+
+#fitur .fx-nav .ni .ic {
+	display: block;
+	margin: auto;
+}
+
+#fitur .fx-nav button[aria-current='true'] {
+	background: none;
+}
+
+#fitur .fx-nav button[aria-current='true'] .ni {
+	background: var(--tint);
+}
+
+/* Metrics mirror the Compose sources (1px = 1dp) */
+#fitur .fx-show {
+	grid-template-columns: minmax(0, 1fr) 376px;
+}
+
+#fitur .fx-phone {
+	width: 100%;
+	max-width: 376px;
+	height: 780px;
+	position: sticky;
+	border-width: 8px;
+	border-radius: 48px;
+	box-shadow:
+		0 0 0 2px #4a4761,
+		0 24px 48px #0004;
+}
+
+#fitur .fx-status {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 24px 4px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+#fitur .fx-status i {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #000;
+}
+
+#fitur .fx-view {
+	padding: 0 16px 92px;
+}
+
+#fitur header {
+	flex-wrap: wrap;
+	min-height: 100px;
+	align-content: flex-end;
+	padding-bottom: 8px;
+}
+
+#fitur header .ic {
+	order: -1;
+	margin-left: auto;
+	margin-bottom: 20px;
+}
+
+#fitur header h3 {
+	flex-basis: 100%;
+	order: 1;
+	font-size: 32px;
+}
+
+#fitur .fx-hero {
+	position: relative;
+	overflow: hidden;
+	border-radius: 32px;
+	gap: 4px;
+}
+
+#fitur .fx-hero> :not(.globe) {
+	position: relative;
+}
+
+#fitur .fx-hero .globe {
+	position: absolute;
+	width: 68%;
+	left: 16%;
+	top: -72px;
+	stroke: currentColor;
+	stroke-width: 0.5;
+	opacity: 0.18;
+}
+
+#fitur .fx-hero em {
+	border-radius: 8px;
+	padding: 4px 10px;
+}
+
+#fitur .fx-group {
+	gap: 3px;
+	border-radius: 28px;
+}
+
+#fitur .fx-root {
+	padding: 18px 20px;
+	border-radius: 4px;
+}
+
+#fitur .fx-root i {
+	width: 56px;
+	height: 56px;
+	margin-right: 8px;
+}
+
+#fitur .fx-root b {
+	font-size: 16px;
+	font-weight: 500;
+}
+
+#fitur .fx-speed {
+	border-radius: 24px;
+	padding: 18px 20px;
+	gap: 0;
+}
+
+#fitur .fx-speed .stats {
+	display: flex;
+	gap: 24px;
+	margin: 16px 0 12px;
+}
+
+#fitur .fx-speed .stats>div {
+	flex: 1;
+	display: grid;
+}
+
+#fitur .fx-speed strong {
+	font-size: 22px;
+	font-weight: 400;
+	color: var(--pri);
+}
+
+#fitur .fx-speed u {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 6px;
+	border-radius: 50%;
+	background: var(--pri);
+}
+
+#fitur .fx-speed u.up {
+	background: var(--ter);
+}
+
+#fitur .chart {
+	height: 140px;
+}
+
+#fitur .chart * {
+	vector-effect: non-scaling-stroke;
+}
+
+#fitur .chart .grid {
+	stroke: var(--line);
+	stroke-width: 1;
+	stroke-dasharray: 4 6;
+}
+
+#fitur .chart .up {
+	stroke: var(--ter);
+	opacity: 1;
+}
+
+#fitur .chart .area {
+	stroke: none;
+	fill: var(--pri);
+	opacity: 0.2;
+}
+
+#fitur .chart .area.up {
+	fill: var(--ter);
+	opacity: 0.1;
+}
+
+#fitur .fx-nav {
+	position: absolute;
+	left: 24px;
+	right: 24px;
+	bottom: 12px;
+	padding: 6px;
+	border-radius: 99px;
+	background: var(--high);
+	box-shadow: 0 6px 16px #0004;
+}
+
+#fitur .fx-nav button {
+	display: flex;
+	flex: 1;
+	height: 48px;
+	padding: 0;
+	justify-content: center;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	color: var(--sub);
+}
+
+#fitur .fx-nav button[aria-current='true'] {
+	flex: 1.8;
+	background: var(--tint);
+	color: var(--ontint);
+}
+
+#fitur .fx-nav .ni,
+#fitur .fx-nav button[aria-current='true'] .ni {
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	background: none;
+}
+
+#fitur .fx-phone {
+	--high: #e7e8ee;
+	--ter: #6e5676;
+	--line: #c3c6cf;
+}
+
+:root.dark #fitur .fx-phone:not(.fx-force-light),
+#fitur .fx-phone.fx-force-dark {
+	--high: #282a2f;
+	--ter: #dabde2;
+	--line: #43474e;
+}
+
+/* Status bar ala Poco F7 */
+#fitur .fx-status span {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+#fitur .fx-status svg {
+	width: 13px;
+	height: 13px;
+	color: var(--fg);
+	fill: currentColor;
+}
+
+#fitur .fx-status small {
+	font-size: 7px;
+	line-height: 1.05;
+	text-align: center;
+	font-weight: 700;
+}
+
+#fitur .fx-status .st-batt {
+	position: relative;
+	min-width: 25px;
+	margin-right: 3px;
+	border-radius: 5px;
+	background: var(--fg);
+	font-size: 10px;
+	color: var(--bg2);
+	line-height: 14px;
+	text-align: center;
+}
+
+#fitur .fx-status .st-batt::after {
+	content: '';
+	position: absolute;
+	right: -3px;
+	top: 4px;
+	width: 2px;
+	height: 6px;
+	border-radius: 0 2px 2px 0;
+	background: var(--fg);
+}
+
+/* Dua sisi sama lebar biar punch-hole tetap di tengah */
+#fitur .fx-status {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+}
+
+#fitur .fx-status>span:last-child {
+	justify-self: end;
+}

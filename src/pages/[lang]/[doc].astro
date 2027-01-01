@@ -1,0 +1,102 @@
+---
+import { EMAIL, t } from '../../i18n.js';
+import Base from '../../layouts/Base.astro';
+export const getStaticPaths = () => ['id', 'en'].flatMap((lang) => ['privacy', 'terms', 'refund'].map((doc) => ({ params: { lang, doc } })));
+const lang = Astro.params.lang as 'id' | 'en';
+const doc = Astro.params.doc as 'privacy' | 'terms' | 'refund';
+// DRAF: cocokkan dengan perilaku app/server sebelum rilis
+const UPDATED = { id: '25 Desember 2026', en: 'December 25, 2026' };
+const docs = {
+	id: {
+		privacy: [
+			['1. Pendahuluan', 'Kebijakan ini menjelaskan bagaimana Netra memproses data pribadi Anda saat memakai aplikasi, situs, dan layanan lisensi kami. Dengan memakai Netra, Anda menyatakan sudah membacanya.'],
+			['2. Data yang kami terima', 'Server kami hanya menerima data untuk keperluan lisensi: informasi akun Google (seperti alamat email dan nama) serta status paket dan transaksi. Kami tidak menerima kata sandi Google Anda.'],
+			['3. Data yang tidak pernah dikirim', 'Hasil scan, daftar perangkat, alamat IP dan MAC di jaringan Anda, catatan situs, aturan blokir, jadwal, hasil scan port, dan sesi ADB tetap berada di perangkat Anda. Netra tidak mengirimnya ke server kami.'],
+			['4. Tanggung jawab data lokal', 'Data di perangkat Anda sepenuhnya di bawah kendali Anda, termasuk pengamanan, penghapusan, dan pemakaiannya. Kami tidak bisa melihat atau memulihkannya.'],
+			['5. Tujuan dan dasar pemrosesan', 'Data lisensi dipakai untuk mengenali akun, mengaktifkan paket, melayani bantuan, mencegah penyalahgunaan, dan memenuhi kewajiban hukum, berdasarkan pelaksanaan perjanjian, persetujuan Anda, dan kewajiban hukum.'],
+			['6. Pihak ketiga', 'Masuk akun memakai Google, pembayaran diproses Midtrans atau Creem. Masing-masing tunduk pada kebijakan privasinya sendiri, dan sebagian dapat memproses data di luar Indonesia. Kami tidak menyimpan nomor kartu.'],
+			['7. Berbagi data', 'Kami tidak menjual atau menyewakan data Anda. Data hanya diungkapkan kepada penyedia layanan yang diperlukan, atau bila diwajibkan hukum.'],
+			['8. Penyimpanan dan keamanan', 'Data lisensi disimpan selama akun aktif dan selama diwajibkan hukum. Kami menerapkan langkah pengamanan yang wajar, tetapi tidak ada sistem yang sepenuhnya bebas risiko. Jika terjadi kegagalan pelindungan data, kami memberi tahu sesuai ketentuan hukum.'],
+			['9. Hak Anda', `Sesuai UU Pelindungan Data Pribadi, Anda berhak meminta informasi, akses, perbaikan, atau penghapusan data, menarik persetujuan, dan mengajukan keberatan. Penghapusan data lisensi dapat membuat paket tidak bisa dipakai. Hubungi ${EMAIL}.`],
+			['10. Anak', 'Akun dan pembelian hanya untuk orang dewasa. Fitur pengawasan jaringan keluarga dipakai oleh orang tua atau wali untuk mengelola jaringan rumah dan perangkat anaknya sendiri. Orang lain hanya boleh melakukannya dengan izin orang tua atau wali anak tersebut.'],
+			['11. Situs web', 'Situs ini menyimpan pilihan tema di browser Anda. Penyedia hosting dapat mencatat log teknis seperti alamat IP dan waktu akses.'],
+			['12. Perubahan dan kontak', `Perubahan kebijakan diumumkan di halaman ini beserta tanggalnya. Pertanyaan dapat dikirim ke ${EMAIL}.`],
+		],
+		terms: [
+			['1. Persetujuan', 'Dengan memasang, membeli, atau memakai Netra, Anda setuju dengan syarat ini. Jika tidak setuju, jangan gunakan Netra.'],
+			['2. Kelayakan', 'Pembeli harus berusia minimal 18 tahun. Pemakaian atas nama perusahaan berarti Anda berwenang mewakilinya.'],
+			['3. Lisensi', 'Kami memberi hak pakai terbatas, tidak eksklusif, dan tidak dapat dialihkan selama paket aktif. Dilarang menjual ulang, membagikan, membongkar, atau mengakali lisensi, kecuali diizinkan hukum.'],
+			['4. Penggunaan yang diizinkan', 'Netra hanya untuk jaringan dan perangkat milik sendiri atau yang pemiliknya sudah memberi izin: administrator jaringan, orang tua atau wali, dan perusahaan di jaringannya sendiri.'],
+			['5. Pemberitahuan pemantauan', 'Orang yang dipantau harus diberi tahu. Perusahaan wajib memiliki kebijakan tertulis yang diketahui karyawan. Orang tua atau wali bertanggung jawab atas pemantauan anaknya.'],
+			['6. Larangan', 'Dilarang memata-matai orang lain diam-diam (termasuk pasangan), menyadap atau mengakses jaringan tanpa izin, mengganggu jaringan orang lain, atau pemakaian lain yang melanggar hukum.'],
+			['7. Tanggung jawab pengguna', 'Anda bertanggung jawab atas semua aktivitas yang dilakukan dengan Netra, data yang tersimpan di perangkat Anda, dan keamanan akun Anda.'],
+			['8. Pembayaran', 'Sekali bayar untuk satu periode, tanpa perpanjangan otomatis. Harga dapat berubah untuk pembelian berikutnya. Pengembalian dana mengikuti Kebijakan Refund.'],
+			['9. Root dan risiko', 'Netra memerlukan akses root. Proses root dapat menghanguskan garansi, menghilangkan data, atau merusak perangkat, dan risikonya ditanggung pemilik perangkat.'],
+			['10. Batasan jaminan', 'Kami berupaya menjaga layanan berjalan baik, tetapi tidak menjamin bebas gangguan, cocok di semua perangkat, atau mendeteksi semua serangan dan memblokir semua situs. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian akibat penyalahgunaan.'],
+			['11. Penghentian', 'Kami dapat menghentikan lisensi yang melanggar syarat ini. Anda dapat berhenti memakai Netra kapan saja.'],
+			['12. Perubahan dan hukum', 'Perubahan syarat diumumkan di halaman ini. Syarat ini tunduk pada hukum Indonesia. Sengketa diupayakan selesai secara musyawarah lebih dulu.'],
+		],
+		refund: [
+			['1. Berhak di-refund', 'Dana terpotong tetapi pembayaran gagal, paket sudah dibayar tetapi tidak aktif dan tidak bisa kami aktifkan, atau tertagih dobel.'],
+			['2. Tidak bisa di-refund', 'Paket yang sudah aktif, termasuk karena berubah pikiran atau masa aktif tidak dipakai. Ketentuan ini tidak mengurangi hak konsumen yang dijamin undang-undang.'],
+			['3. Cara mengajukan', `Kirim email ke ${EMAIL} berisi email akun, ID transaksi, tanggal, dan bukti bayar.`],
+			['4. Proses', 'Kami memeriksa status transaksi ke penyedia pembayaran. Refund yang disetujui dikembalikan lewat penyedia tersebut, dan lamanya mengikuti bank atau penyedia.'],
+		],
+	},
+	en: {
+		privacy: [
+			['1. Introduction', 'This policy explains how Netra processes your personal data when you use our app, website, and licensing service. By using Netra you confirm you have read it.'],
+			['2. Data we receive', 'Our servers receive data for licensing only: Google account information (such as email address and name), plan status, and transactions. We never receive your Google password.'],
+			['3. Data that is never sent', 'Scan results, device lists, IP and MAC addresses on your network, site logs, block rules, schedules, port scan results, and ADB sessions stay on your device. Netra does not send them to our servers.'],
+			['4. Your local data', 'Data on your device is fully under your control, including securing, deleting, and using it. We cannot see or recover it.'],
+			['5. Purpose and legal basis', 'License data is used to identify your account, activate plans, provide support, prevent abuse, and meet legal duties, based on our contract with you, your consent, and legal obligations.'],
+			['6. Third parties', 'Sign-in uses Google and payments are processed by Midtrans or Creem. Each follows its own privacy policy, and some may process data outside Indonesia. We do not store card numbers.'],
+			['7. Sharing', 'We do not sell or rent your data. It is disclosed only to necessary service providers or when required by law.'],
+			['8. Retention and security', 'License data is kept while your account is active and as long as the law requires. We apply reasonable safeguards, but no system is risk-free. If a data protection failure occurs, we notify you as the law requires.'],
+			['9. Your rights', `Under Indonesia’s Personal Data Protection Law you may request information, access, correction, or deletion, withdraw consent, and object. Deleting license data may stop your plan from working. Contact ${EMAIL}.`],
+			['10. Children', 'Accounts and purchases are for adults only. Family network management is for parents or guardians managing their own home network and their own children’s devices. Anyone else may only do so with that parent’s or guardian’s permission.'],
+			['11. Website', 'This site stores your theme choice in your browser. The hosting provider may keep technical logs such as IP address and access time.'],
+			['12. Changes and contact', `Changes are posted on this page with their date. Send questions to ${EMAIL}.`],
+		],
+		terms: [
+			['1. Agreement', 'By installing, buying, or using Netra, you agree to these terms. If you do not agree, do not use Netra.'],
+			['2. Eligibility', 'Buyers must be at least 18. If you use Netra for a company, you confirm you may act for it.'],
+			['3. License', 'You get a limited, non-exclusive, non-transferable right to use Netra while your plan is active. Do not resell, share, reverse engineer, or bypass the license, except where the law allows.'],
+			['4. Permitted use', 'Only on networks and devices you own or have the owner’s permission to manage: network administrators, parents or guardians, and companies on their own network.'],
+			['5. Monitoring notice', 'People being monitored must be told. Companies need a written policy that employees know about. Parents or guardians are responsible for monitoring their children.'],
+			['6. Prohibited', 'No secret spying on others (including a partner), no intercepting or accessing networks without permission, no disrupting other people’s networks, and no other unlawful use.'],
+			['7. Your responsibility', 'You are responsible for everything done with Netra, the data on your device, and your account security.'],
+			['8. Payment', 'One payment per period, with no auto-renewal. Prices may change for later purchases. Refunds follow the Refund Policy.'],
+			['9. Root and risk', 'Netra requires root access. Rooting can void warranty, lose data, or damage a device, and the device owner bears that risk.'],
+			['10. Disclaimer', 'We work to keep the service running well but do not guarantee it is uninterrupted, works on every device, detects every attack, or blocks every site. As far as the law allows, we are not liable for losses from misuse.'],
+			['11. Termination', 'We may end licenses that break these terms. You may stop using Netra at any time.'],
+			['12. Changes and law', 'Changes are posted on this page. Indonesian law applies. Disputes are first settled by good-faith discussion.'],
+		],
+		refund: [
+			['1. Refundable', 'Money taken for a failed payment, a paid plan that did not activate and we cannot activate, or a double charge.'],
+			['2. Not refundable', 'Active plans, including a change of mind or unused time. This does not limit consumer rights guaranteed by law.'],
+			['3. How to request', `Email ${EMAIL} with your account email, transaction ID, date, and proof of payment.`],
+			['4. Processing', 'We check the transaction with the payment provider. Approved refunds are returned through that provider, and timing depends on the bank or provider.'],
+		],
+	},
+};
+const title = t[lang].links[doc];
+---
+
+<Base
+	lang={lang}
+	title={`${title} | Netra`}
+	path={`${doc}/`}>
+	<article>
+		<h1>{title}</h1>
+		<p>
+			{lang === 'en' ? 'Last updated' : 'Terakhir diperbarui'}: {UPDATED[lang]}
+		</p>
+		{docs[lang][doc].map(([h, p]) => (
+			<>
+				<h2>{h}</h2>
+				<p>{p}</p>
+			</>
+		))}
+	</article>
+</Base>

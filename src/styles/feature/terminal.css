@@ -1,0 +1,145 @@
+/* Netra Shell */
+#fitur .fx-view.fx-tty {
+    padding: 0;
+    overflow: hidden;
+}
+
+#fitur .tt {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #000;
+    color: #3f3;
+    font: 12px/1.45 ui-monospace, 'Droid Sans Mono', monospace;
+}
+
+#fitur .tt button {
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+#fitur .tt-clr {
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    opacity: .6;
+    z-index: 1;
+}
+
+#fitur .tt-out {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 8px 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 10px;
+}
+
+#fitur .tt-line {
+    display: flex;
+    white-space: pre;
+}
+
+#fitur .tt-in {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    caret-color: #3f3;
+}
+
+#fitur .tt-keys {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 0 8px;
+    font-size: 13px;
+}
+
+#fitur .tt .tt-keys button {
+    height: 42px;
+    padding: 0;
+}
+
+#fitur .tt .tt-keys button[aria-pressed='true'] {
+    background: #1a2e1a;
+}
+
+#fitur .tt .tt-back {
+    align-self: center;
+    width: 130px;
+    height: 4px;
+    margin: 6px 0 8px;
+    padding: 0;
+    border-radius: 4px;
+    background: #777;
+}
+
+#fitur .tt-drawer {
+    position: absolute;
+    inset: 0 28% 0 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    background: #000;
+}
+
+#fitur .tt-list {
+    flex: 1;
+    overflow: auto;
+    padding-top: 12px;
+    background: #151515;
+}
+
+#fitur .tt .tt-list button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+}
+
+#fitur .tt .tt-list button[aria-current='true'] {
+    background: #1a2e1a;
+}
+
+#fitur .tt-foot {
+    display: flex;
+    gap: 12px;
+    padding: 8px 4px 16px;
+}
+
+#fitur .tt .tt-scrim {
+    position: absolute;
+    inset: 0 0 0 72%;
+    z-index: 2;
+    background: #0006;
+}
+
+/* Pilihan port dari ikon terminal */
+#fitur .fx-porthead .fx-termmenu {
+    position: absolute;
+    right: 18px;
+    top: 138px;
+    z-index: 4;
+    display: grid;
+    max-height: 220px;
+    overflow: auto;
+    padding: 4px 0;
+    border-radius: 6px;
+    background: var(--box);
+    box-shadow: 0 2px 10px #0004;
+}
+
+#fitur .fx-termmenu button {
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+}

@@ -1,0 +1,332 @@
+/* Kartu fitur: tiap kartu punya warna & animasi mini sesuai fungsinya.
+   Animasi cuma jalan di kartu yang dipilih / di-hover / fokus. */
+#fitur .fx-card {
+    --c: #00a6e0;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    gap: 4px 10px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid var(--line);
+    background: linear-gradient(150deg, color-mix(in srgb, var(--c) 11%, var(--bg)), var(--bg) 62%);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+#fitur .fx-card:first-child {
+    grid-column: 1 / -1;
+}
+
+#fitur .fx-card[data-card='home'],
+#fitur .fx-card[data-card='sched'] {
+    --c: #6a5cff;
+}
+
+#fitur .fx-card[data-card='shield'],
+#fitur .fx-card[data-card='port'] {
+    --c: #22a861;
+}
+
+#fitur .fx-card[data-card='lock'],
+#fitur .fx-card[data-card='mitm'] {
+    --c: #e5484d;
+}
+
+#fitur .fx-card[data-card='limit'],
+#fitur .fx-card[data-card='adb'] {
+    --c: #e08a00;
+}
+
+#fitur .fx-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--c) 55%, var(--line));
+}
+
+#fitur .fx-card:active {
+    transform: scale(0.98);
+}
+
+#fitur .fx-card[aria-pressed='true'] {
+    border-color: var(--c);
+    box-shadow: 0 0 0 1px var(--c), 0 10px 26px -12px var(--c);
+}
+
+#fitur .fx-card strong,
+#fitur .fx-card>span {
+    grid-column: 1 / -1;
+}
+
+#fitur .fx-ic {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+    color: var(--c);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: background 0.2s, color 0.2s;
+}
+
+#fitur [aria-pressed='true'] .fx-ic {
+    background: var(--c);
+    color: #fff;
+}
+
+/* wadah animasi mini */
+#fitur .fx-viz {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 4px;
+    width: 56px;
+    height: 34px;
+    opacity: 0.75;
+}
+
+#fitur .fx-viz b {
+    width: 6px;
+    border-radius: 3px;
+    background: var(--c);
+}
+
+/* Home: grafik kecepatan */
+#fitur [data-card='home'] .fx-viz {
+    width: 96px;
+}
+
+#fitur [data-card='home'] .fx-viz b {
+    width: 10px;
+    height: 40%;
+    transform-origin: bottom;
+}
+
+#fitur [data-card='home'] .fx-viz b:nth-child(2) {
+    height: 75%;
+}
+
+#fitur [data-card='home'] .fx-viz b:nth-child(3) {
+    height: 55%;
+}
+
+#fitur [data-card='home'] .fx-viz b:nth-child(4) {
+    height: 100%;
+}
+
+#fitur [data-card='home'] .fx-viz b:nth-child(5) {
+    height: 65%;
+}
+
+/* Limit: tangga 0-100% */
+#fitur [data-card='limit'] .fx-viz b {
+    height: 20%;
+}
+
+#fitur [data-card='limit'] .fx-viz b:nth-child(2) {
+    height: 40%;
+}
+
+#fitur [data-card='limit'] .fx-viz b:nth-child(3) {
+    height: 60%;
+}
+
+#fitur [data-card='limit'] .fx-viz b:nth-child(4) {
+    height: 80%;
+}
+
+#fitur [data-card='limit'] .fx-viz b:nth-child(5) {
+    height: 100%;
+}
+
+/* Scan, shield, lock: lingkaran */
+#fitur :is([data-card='scan'], [data-card='shield'], [data-card='lock']) .fx-viz {
+    position: relative;
+    width: 34px;
+    margin-left: auto;
+}
+
+#fitur :is([data-card='scan'], [data-card='shield'], [data-card='lock']) .fx-viz b {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    border: 1.5px solid var(--c);
+    border-radius: 50%;
+    background: none;
+}
+
+#fitur :is([data-card='scan'], [data-card='shield'], [data-card='lock']) .fx-viz b:nth-child(2) {
+    inset: 8px;
+}
+
+#fitur :is([data-card='scan'], [data-card='shield'], [data-card='lock']) .fx-viz b:nth-child(3) {
+    inset: 14px;
+    background: var(--c);
+}
+
+#fitur :is([data-card='scan'], [data-card='shield'], [data-card='lock']) .fx-viz b:nth-child(n + 4) {
+    display: none;
+}
+
+#fitur [data-card='scan'] .fx-viz b:first-child {
+    border: 0;
+    background: conic-gradient(transparent 55%, var(--c));
+    opacity: 0.6;
+}
+
+/* Port, jadwal, monitor, adb */
+#fitur [data-card='port'] .fx-viz {
+    align-items: center;
+}
+
+#fitur [data-card='port'] .fx-viz b {
+    height: 6px;
+}
+
+#fitur [data-card='port'] .fx-viz b:nth-child(2n) {
+    opacity: 0.25;
+}
+
+#fitur [data-card='sched'] .fx-viz b {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    align-self: center;
+    opacity: 0.3;
+}
+
+#fitur [data-card='sched'] .fx-viz b:nth-child(3) {
+    opacity: 1;
+}
+
+#fitur [data-card='mitm'] .fx-viz,
+#fitur [data-card='adb'] .fx-viz {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+#fitur :is([data-card='mitm'], [data-card='adb']) .fx-viz b {
+    height: 4px;
+    width: 100%;
+    transform-origin: left;
+}
+
+#fitur :is([data-card='mitm'], [data-card='adb']) .fx-viz b:nth-child(2) {
+    width: 70%;
+}
+
+#fitur :is([data-card='mitm'], [data-card='adb']) .fx-viz b:nth-child(3) {
+    width: 45%;
+}
+
+#fitur :is([data-card='mitm'], [data-card='adb']) .fx-viz b:nth-child(n + 4) {
+    display: none;
+}
+
+/* Gerak */
+@media (prefers-reduced-motion: no-preference) {
+    #fitur .fx-card:is(:hover, :focus-visible, [aria-pressed='true']) {
+        :is(&[data-card='home'], &[data-card='limit']) .fx-viz b {
+            animation: fx-bar 1.2s ease-in-out infinite alternate;
+            animation-delay: var(--d, 0s);
+            transform-origin: bottom;
+        }
+
+        :is(&[data-card='mitm'], &[data-card='adb']) .fx-viz b {
+            animation: fx-type 1.4s steps(8) infinite alternate;
+            animation-delay: var(--d, 0s);
+        }
+
+        :is(&[data-card='port'], &[data-card='sched']) .fx-viz b {
+            animation: fx-blink 1s ease-in-out infinite alternate;
+            animation-delay: var(--d, 0s);
+        }
+
+        &[data-card='scan'] .fx-viz b:first-child {
+            animation: fx-spin 1.8s linear infinite;
+            animation-delay: var(--d, 0s);
+        }
+
+        :is(&[data-card='shield'], &[data-card='lock']) .fx-viz b:nth-child(-n + 2) {
+            animation: fx-ping 1.6s ease-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+
+        .fx-viz b:nth-child(2) {
+            --d: 0.15s;
+        }
+
+        .fx-viz b:nth-child(3) {
+            --d: 0.3s;
+        }
+
+        .fx-viz b:nth-child(4) {
+            --d: 0.45s;
+        }
+
+        .fx-viz b:nth-child(5) {
+            --d: 0.6s;
+        }
+    }
+}
+
+@keyframes fx-bar {
+    to {
+        transform: scaleY(0.35);
+    }
+}
+
+@keyframes fx-type {
+    from {
+        transform: scaleX(0.2);
+    }
+}
+
+@keyframes fx-blink {
+    to {
+        opacity: 0.2;
+    }
+}
+
+@keyframes fx-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@keyframes fx-ping {
+    from {
+        transform: scale(0.7);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.15);
+        opacity: 0.2;
+    }
+}
+
+/* HP: ringkas */
+@media (max-width: 900px) {
+    #fitur .fx-card {
+        padding: 12px;
+    }
+
+    #fitur .fx-ic {
+        width: 34px;
+        height: 34px;
+        padding: 7px;
+        margin-bottom: 4px;
+    }
+}
+
+@media (max-width: 420px) {
+    #fitur .fx-card:not(:first-child) .fx-viz {
+        zoom: 0.8;
+    }
+}
